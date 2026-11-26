@@ -1,0 +1,129 @@
+{
+ "dataset": "Citeseer",
+ "N": 3327,
+ "K_star": 34,
+ "epochs": 300,
+ "dim": 16,
+ "objective": "Nickel & Kiela (2017) softmax over 1 positive + 20 uniform negatives",
+ "poincare": {
+  "distortion": {
+   "n_sources": 1000,
+   "n_pairs": 1325167,
+   "spearman_dist": 0.42265661455709563,
+   "D_avg": 0.2775,
+   "scale": 1.0458,
+   "MAP": 0.7371,
+   "mean_emb_dist": 7.6916,
+   "mean_graph_dist": 9.2938
+  },
+  "mean_edge_length": 1.4499,
+  "rho_vs_main_phi": 0.3860052371887292,
+  "rho_vs_phiG": 0.7229091501388333,
+  "rho_vs_table2": {
+   "seed_0": 0.4986736277899098,
+   "seed_1": 0.47688064903975236,
+   "seed_2": 0.48677285740022996,
+   "seed_3": 0.49426705214301825,
+   "SAGE_lorentz": 0.6404232271393798,
+   "SAGE_poincare": 0.6669277361165604,
+   "SAGE_euclidean": 0.5376224536928953,
+   "GCN_lorentz": 0.41966481888024343,
+   "GCN_poincare": 0.47766313967304824,
+   "GCN_euclidean": 0.2939272775409166,
+   "GAT_lorentz": 0.6541519429473822,
+   "GAT_poincare": 0.6755835773951239,
+   "GAT_euclidean": 0.45896432214546196,
+   "random": -0.05892828477957743
+  },
+  "centralities": {
+   "per_feature": {
+    "Degree": 0.5380115125831944,
+    "PageRank": 0.17836856678663712,
+    "Betweenness": 0.6538192314175081,
+    "Eigenvector": 0.6718740224339328,
+    "Closeness": 0.71648814364695,
+    "Katz": 0.578060618570506,
+    "Harmonic": 0.7225214933954524
+   },
+   "best": "Harmonic",
+   "best_rho": 0.7225214933954524
+  },
+  "reconstruction_classical7": {
+   "random": {
+    "linear_r2": 0.6232,
+    "xgb_r2": 0.7882,
+    "xgb_r2_std": 0.0169,
+    "xgb_rank_recovery": 0.8914,
+    "n_splits": 5
+   },
+   "community": {
+    "linear_r2": 0.5057,
+    "xgb_r2": 0.6412,
+    "xgb_r2_std": 0.0331,
+    "xgb_rank_recovery": 0.7971,
+    "n_splits": 5
+   }
+  }
+ },
+ "euclidean": {
+  "distortion": {
+   "n_sources": 1000,
+   "n_pairs": 1325167,
+   "spearman_dist": 0.22591341920984917,
+   "D_avg": 0.2833,
+   "scale": 0.7009,
+   "MAP": 0.872,
+   "mean_emb_dist": 11.052,
+   "mean_graph_dist": 9.2938
+  },
+  "mean_edge_length": 2.0592,
+  "rho_vs_main_phi": 0.23333912489437286,
+  "rho_vs_phiG": 0.5807984923345547,
+  "rho_vs_table2": {
+   "seed_0": 0.34012505041749563,
+   "seed_1": 0.31704798681734453,
+   "seed_2": 0.31903070641132547,
+   "seed_3": 0.33253791094874235,
+   "SAGE_lorentz": 0.4721801201281537,
+   "SAGE_poincare": 0.5081594116924227,
+   "SAGE_euclidean": 0.35154816445104203,
+   "GCN_lorentz": 0.3424149084947234,
+   "GCN_poincare": 0.3933892212295885,
+   "GCN_euclidean": 0.22778303725304605,
+   "GAT_lorentz": 0.48334743873979624,
+   "GAT_poincare": 0.5121092210616967,
+   "GAT_euclidean": 0.2779861618339159,
+   "random": -0.05030676424198298
+  },
+  "centralities": {
+   "per_feature": {
+    "Degree": 0.5374820648722858,
+    "PageRank": 0.2511682053500124,
+    "Betweenness": 0.5761408739723917,
+    "Eigenvector": 0.496957135510109,
+    "Closeness": 0.5885486728994204,
+    "Katz": 0.5721006788447723,
+    "Harmonic": 0.5928785027140034
+   },
+   "best": "Harmonic",
+   "best_rho": 0.5928785027140034
+  },
+  "reconstruction_classical7": {
+   "random": {
+    "linear_r2": 0.6332,
+    "xgb_r2": 0.8324,
+    "xgb_r2_std": 0.008,
+    "xgb_rank_recovery": 0.8709,
+    "n_splits": 5
+   },
+   "community": {
+    "linear_r2": 0.5395,
+    "xgb_r2": 0.5982,
+    "xgb_r2_std": 0.0756,
+    "xgb_rank_recovery": 0.7728,
+    "n_splits": 5
+   }
+  }
+ },
+ "rho_poincare_vs_euclidean": 0.7105457425111691
+}

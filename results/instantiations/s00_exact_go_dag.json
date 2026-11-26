@@ -1,0 +1,8 @@
+{
+ "dataset": "GO DAG",
+ "K_star": 50,
+ "N": 24129,
+ "spearman_exact_vs_mc": 0.9966283176562518,
+ "mean_abs_diff": 5.103224740460576e-05,
+ "npz": "go_dag/exact/exact_eps0.02_d1_cap256.npz"
+}

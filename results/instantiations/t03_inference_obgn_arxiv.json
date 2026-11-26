@@ -1,0 +1,26 @@
+{
+ "dataset": "ogbn-arXiv",
+ "N": 169343,
+ "K_star": 36,
+ "n_sources": 12000,
+ "embedding": {
+  "mean_observed_vertices": 13.8959,
+  "E_degree": {
+   "mean": 0.4561,
+   "spearman_phi": 0.44580189620476063,
+   "partial_phi_given_nobs_logdeg": 0.3840398946383649,
+   "spearman_nobs": -0.21657863070833097,
+   "spearman_degree": 0.5592621519132843
+  }
+ },
+ "graph_metric": {
+  "mean_observed_vertices": 14.4121,
+  "E_degree": {
+   "mean": 0.4625,
+   "spearman_phi": 0.6797808096035671,
+   "partial_phi_given_nobs_logdeg": 0.5114255754365465,
+   "spearman_nobs": -0.2525304196744189,
+   "spearman_degree": 0.575821342625441
+  }
+ }
+}

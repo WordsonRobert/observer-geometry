@@ -1,0 +1,40 @@
+{
+ "dataset": "Cora",
+ "N": 2708,
+ "n_sources": 2708,
+ "K_star": 36,
+ "frames_mean": 30.954948301329395,
+ "reached_mean": 19.459748892171344,
+ "centralities": {
+  "per_feature": {
+   "Degree": 0.3119775931056109,
+   "PageRank": -0.0011772653396593315,
+   "Betweenness": 0.38690122248268016,
+   "Eigenvector": 0.8879889406761702,
+   "Closeness": 0.937981110845606,
+   "Katz": 0.45679511488685254,
+   "Harmonic": 0.9412391377510325
+  },
+  "best": "Harmonic",
+  "best_rho": 0.9412391377510325
+ },
+ "rho_with_muG_total_mass": 0.9339122291769837,
+ "rho_with_embedding_phi_exact": 0.5508646577844949,
+ "rho_with_embedding_phi_mc": 0.5505548577239086,
+ "reconstruction_classical7": {
+  "random": {
+   "linear_r2": 0.9207,
+   "xgb_r2": 0.9892,
+   "xgb_r2_std": 0.0019,
+   "xgb_rank_recovery": 0.9818,
+   "n_splits": 5
+  },
+  "community": {
+   "linear_r2": 0.9101,
+   "xgb_r2": 0.983,
+   "xgb_r2_std": 0.0059,
+   "xgb_rank_recovery": 0.9769,
+   "n_splits": 5
+  }
+ }
+}

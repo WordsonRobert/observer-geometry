@@ -1,0 +1,69 @@
+{
+ "dataset": "ogbn-arXiv",
+ "N": 169343,
+ "n_sources": 12000,
+ "K_star": 36,
+ "random_embedding": {
+  "centralities": {
+   "per_feature": {
+    "Degree": -0.00881414584112488,
+    "PageRank": -0.026280034865099486,
+    "Betweenness": -0.010716767882363335,
+    "Eigenvector": 0.02178209772815879,
+    "Closeness": 0.023205274703785597,
+    "Katz": null,
+    "Harmonic": 0.02277672541622914
+   },
+   "best": "PageRank",
+   "best_rho": -0.026280034865099486
+  },
+  "reconstruction_classical7": {
+   "random": {
+    "linear_r2": 0.0001,
+    "xgb_r2": -0.0076,
+    "xgb_r2_std": 0.0007,
+    "xgb_rank_recovery": 0.0183,
+    "n_splits": 5
+   },
+   "community": {
+    "linear_r2": -0.0009,
+    "xgb_r2": -0.0123,
+    "xgb_r2_std": 0.0023,
+    "xgb_rank_recovery": 0.0097,
+    "n_splits": 5
+   }
+  }
+ },
+ "trained_embedding_exact": {
+  "centralities": {
+   "per_feature": {
+    "Degree": 0.08140813066355654,
+    "PageRank": -0.2531356074173012,
+    "Betweenness": 0.0029662419606244685,
+    "Eigenvector": 0.6173526640169619,
+    "Closeness": 0.5912533462299666,
+    "Katz": null,
+    "Harmonic": 0.5966767196834821
+   },
+   "best": "Eigenvector",
+   "best_rho": 0.6173526640169619
+  },
+  "reconstruction_classical7": {
+   "random": {
+    "linear_r2": 0.2685,
+    "xgb_r2": 0.4366,
+    "xgb_r2_std": 0.0352,
+    "xgb_rank_recovery": 0.7884,
+    "n_splits": 5
+   },
+   "community": {
+    "linear_r2": 0.204,
+    "xgb_r2": 0.3885,
+    "xgb_r2_std": 0.1271,
+    "xgb_rank_recovery": 0.7359,
+    "n_splits": 5
+   }
+  }
+ },
+ "rho_random_vs_trained": 0.04338504212742911
+}

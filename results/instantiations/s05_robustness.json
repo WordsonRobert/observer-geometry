@@ -1,0 +1,179 @@
+{
+ "cora_exact_table2": {
+  "dataset": "cora",
+  "K": 36,
+  "c_main": 1.0,
+  "seed_floor": {
+   "n": 6,
+   "min": 0.9560560042360797,
+   "max": 0.9682756333244634,
+   "mean": 0.9640967162280255
+  },
+  "geometry_encoder_fixed": {
+   "n": 9,
+   "min": 0.8970937313571138,
+   "max": 0.9826379030330974,
+   "mean": 0.938412861936118
+  },
+  "lorentz_vs_poincare": {
+   "n": 3,
+   "min": 0.9743038145247135,
+   "max": 0.9826379030330974,
+   "mean": 0.9793293616488855
+  },
+  "hyperbolic_vs_euclidean": {
+   "n": 6,
+   "min": 0.8970937313571138,
+   "max": 0.9408509181808251,
+   "mean": 0.9179546120797341
+  },
+  "encoder_geometry_fixed": {
+   "n": 9,
+   "min": 0.6985961608509356,
+   "max": 0.9618946394807462,
+   "mean": 0.8274207337597184
+  },
+  "gcn_vs_sage_gat": {
+   "n": 18,
+   "min": 0.6746492786374684,
+   "max": 0.828700709986892,
+   "mean": 0.750048516578457
+  },
+  "random_null": {
+   "n": 9,
+   "min": -0.01882091498117489,
+   "max": 0.013128066340763401,
+   "mean": -0.004487074482669344
+  },
+  "seconds": 22.46331286430359
+ },
+ "main_embedding_in_matrix": {
+  "cora": {
+   "main_vs_seeds": {
+    "mean": 0.9406,
+    "min": 0.9393,
+    "max": 0.9416
+   },
+   "seed_floor_mean": 0.9641,
+   "main_vs_grid_cells": {
+    "SAGE_lorentz": 0.8783,
+    "SAGE_poincare": 0.8522,
+    "SAGE_euclidean": 0.8695,
+    "GCN_lorentz": 0.6573,
+    "GCN_poincare": 0.6488,
+    "GCN_euclidean": 0.596,
+    "GAT_lorentz": 0.8689,
+    "GAT_poincare": 0.8568,
+    "GAT_euclidean": 0.8554
+   },
+   "main_vs_random": 0.0233
+  },
+  "citeseer": {
+   "main_vs_seeds": {
+    "mean": 0.8641,
+    "min": 0.8597,
+    "max": 0.8686
+   },
+   "seed_floor_mean": 0.962,
+   "main_vs_grid_cells": {
+    "SAGE_lorentz": 0.7938,
+    "SAGE_poincare": 0.7766,
+    "SAGE_euclidean": 0.8243,
+    "GCN_lorentz": 0.559,
+    "GCN_poincare": 0.5168,
+    "GCN_euclidean": 0.5079,
+    "GAT_lorentz": 0.7456,
+    "GAT_poincare": 0.7419,
+    "GAT_euclidean": 0.8073
+   },
+   "main_vs_random": -0.0028
+  },
+  "go_dag": {
+   "main_vs_seeds": {
+    "mean": 0.8216,
+    "min": 0.8199,
+    "max": 0.8239
+   },
+   "seed_floor_mean": 0.8506,
+   "main_vs_grid_cells": {
+    "SAGE_lorentz": 0.811,
+    "SAGE_poincare": 0.7588,
+    "SAGE_euclidean": 0.747,
+    "GCN_lorentz": 0.3163,
+    "GCN_poincare": 0.2966,
+    "GCN_euclidean": 0.2417,
+    "GAT_lorentz": 0.4646,
+    "GAT_poincare": 0.4805,
+    "GAT_euclidean": 0.4738
+   },
+   "main_vs_random": 0.0326
+  }
+ },
+ "simulator_only_floor": {
+  "cora": {
+   "K_star": 36,
+   "device": "cuda",
+   "seconds": 57.954,
+   "rho_mc_vs_mc_independent_seeds": 0.9946764528668827,
+   "rho_mc_vs_exact": [
+    0.9973773983096877,
+    0.9972559025822592
+   ],
+   "rho_published_mc_vs_exact": 0.9990375445775596,
+   "mean_abs_mc_minus_exact": 0.0017,
+   "mean_abs_mc_a_minus_mc_b": 0.0032
+  },
+  "citeseer": {
+   "K_star": 34,
+   "device": "cuda",
+   "seconds": 71.6597,
+   "rho_mc_vs_mc_independent_seeds": 0.9965886064287082,
+   "rho_mc_vs_exact": [
+    0.9982244143609023,
+    0.9983529831822162
+   ],
+   "rho_published_mc_vs_exact": 0.9994587049928653,
+   "mean_abs_mc_minus_exact": 0.0019,
+   "mean_abs_mc_a_minus_mc_b": 0.0037
+  },
+  "go_dag": {
+   "K_star": 50,
+   "device": "cuda",
+   "seconds": 17.3,
+   "rho_mc_vs_mc_independent_seeds": 0.9936071845147891,
+   "rho_mc_vs_exact": [
+    0.9967083173802308,
+    0.9967968298207855
+   ],
+   "rho_published_mc_vs_exact": 0.9966283176562518,
+   "mean_abs_mc_minus_exact": 0.0,
+   "mean_abs_mc_a_minus_mc_b": 0.0001
+  },
+  "string_ppi": {
+   "K_star": 45,
+   "device": "cuda",
+   "seconds": 221.5155,
+   "rho_mc_vs_mc_independent_seeds": 0.9968946154143293,
+   "rho_mc_vs_exact": [
+    0.998429438677602,
+    0.9984299526173421
+   ],
+   "rho_published_mc_vs_exact": 0.9994737847985871,
+   "mean_abs_mc_minus_exact": 0.0001,
+   "mean_abs_mc_a_minus_mc_b": 0.0002
+  },
+  "obgn_arxiv": {
+   "K_star": 36,
+   "device": "cuda",
+   "seconds": 178.6278,
+   "rho_mc_vs_mc_independent_seeds": 0.9965796901692244,
+   "rho_mc_vs_exact": [
+    0.9982960766763503,
+    0.998277596971918
+   ],
+   "rho_published_mc_vs_exact": 0.9994286593593845,
+   "mean_abs_mc_minus_exact": 0.0,
+   "mean_abs_mc_a_minus_mc_b": 0.0001
+  }
+ }
+}

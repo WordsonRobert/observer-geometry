@@ -1,0 +1,26 @@
+{
+ "dataset": "GO DAG",
+ "N": 24129,
+ "K_star": 50,
+ "n_sources": 24129,
+ "embedding": {
+  "mean_observed_vertices": 17.9845,
+  "E_degree": {
+   "mean": 0.3592,
+   "spearman_phi": 0.12712172760650922,
+   "partial_phi_given_nobs_logdeg": -0.12342347949376847,
+   "spearman_nobs": -0.2148287512163393,
+   "spearman_degree": 0.2363452465847311
+  }
+ },
+ "graph_metric": {
+  "mean_observed_vertices": 19.4092,
+  "E_degree": {
+   "mean": 0.3482,
+   "spearman_phi": 0.46808583245072205,
+   "partial_phi_given_nobs_logdeg": 0.32489762364809,
+   "spearman_nobs": -0.33683018153099387,
+   "spearman_degree": 0.28040224853877066
+  }
+ }
+}

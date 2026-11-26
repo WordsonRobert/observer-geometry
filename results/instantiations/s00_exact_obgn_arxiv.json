@@ -1,0 +1,8 @@
+{
+ "dataset": "ogbn-arXiv",
+ "K_star": 36,
+ "N": 169343,
+ "spearman_exact_vs_mc": 0.9994286593593845,
+ "mean_abs_diff": 2.3566702556643335e-05,
+ "npz": "obgn_arxiv/exact/exact_eps0.02_d1_cap256.npz"
+}

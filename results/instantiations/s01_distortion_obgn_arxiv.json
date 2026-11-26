@@ -1,0 +1,25 @@
+{
+ "dataset": "ogbn-arXiv",
+ "N": 169343,
+ "curvature_parameter_c": 8.0,
+ "main_hvgae_lorentz": {
+  "n_sources": 1000,
+  "n_pairs": 2000000,
+  "spearman_dist": 0.46354523509023404,
+  "D_avg": 0.2778,
+  "scale": 1.0591,
+  "MAP": 0.1246,
+  "mean_emb_dist": 4.6246,
+  "mean_graph_dist": 5.7213
+ },
+ "random_gaussian_R16": {
+  "n_sources": 1000,
+  "n_pairs": 2000000,
+  "spearman_dist": 0.0008872708878128607,
+  "D_avg": 0.3177,
+  "scale": 0.855,
+  "MAP": 0.0001,
+  "mean_emb_dist": 5.5606,
+  "mean_graph_dist": 5.7213
+ }
+}

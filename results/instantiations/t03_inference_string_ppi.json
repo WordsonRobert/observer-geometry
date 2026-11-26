@@ -1,0 +1,26 @@
+{
+ "dataset": "STRING-PPI",
+ "N": 16201,
+ "K_star": 45,
+ "n_sources": 16201,
+ "embedding": {
+  "mean_observed_vertices": 12.743,
+  "E_degree": {
+   "mean": 0.5191,
+   "spearman_phi": 0.031987488466625504,
+   "partial_phi_given_nobs_logdeg": -0.3837231913652067,
+   "spearman_nobs": -0.15921923667608928,
+   "spearman_degree": 0.5959396363428451
+  }
+ },
+ "graph_metric": {
+  "mean_observed_vertices": 13.2562,
+  "E_degree": {
+   "mean": 0.5032,
+   "spearman_phi": 0.376865474196251,
+   "partial_phi_given_nobs_logdeg": -0.07492767006272896,
+   "spearman_nobs": -0.3267571389032701,
+   "spearman_degree": 0.5977635519022542
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "dataset": "Citeseer",
+ "N": 3327,
+ "n_sources": 3327,
+ "K_star": 34,
+ "frames_mean": 26.698226630598136,
+ "reached_mean": 14.60955816050496,
+ "centralities": {
+  "per_feature": {
+   "Degree": 0.5754755056894469,
+   "PageRank": -0.05109076887596584,
+   "Betweenness": 0.5698392921161288,
+   "Eigenvector": 0.9523091338026133,
+   "Closeness": 0.9733421797385142,
+   "Katz": 0.7263379014739553,
+   "Harmonic": 0.9808060977667976
+  },
+  "best": "Harmonic",
+  "best_rho": 0.9808060977667976
+ },
+ "rho_with_muG_total_mass": 0.9695122233321481,
+ "rho_with_embedding_phi_exact": 0.39982775692052147,
+ "rho_with_embedding_phi_mc": 0.39992333109627476,
+ "reconstruction_classical7": {
+  "random": {
+   "linear_r2": 0.9411,
+   "xgb_r2": 0.989,
+   "xgb_r2_std": 0.002,
+   "xgb_rank_recovery": 0.9655,
+   "n_splits": 5
+  },
+  "community": {
+   "linear_r2": 0.9047,
+   "xgb_r2": 0.9629,
+   "xgb_r2_std": 0.0088,
+   "xgb_rank_recovery": 0.9671,
+   "n_splits": 5
+  }
+ }
+}

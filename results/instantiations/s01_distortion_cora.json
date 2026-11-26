@@ -1,0 +1,25 @@
+{
+ "dataset": "Cora",
+ "N": 2708,
+ "curvature_parameter_c": 1.0,
+ "main_hvgae_lorentz": {
+  "n_sources": 1000,
+  "n_pairs": 1830536,
+  "spearman_dist": 0.6144336421113972,
+  "D_avg": 0.2046,
+  "scale": 1.3773,
+  "MAP": 0.5963,
+  "mean_emb_dist": 4.1994,
+  "mean_graph_dist": 6.2627
+ },
+ "random_gaussian_R16": {
+  "n_sources": 1000,
+  "n_pairs": 1830536,
+  "spearman_dist": -0.0018429090978255636,
+  "D_avg": 0.3039,
+  "scale": 0.9679,
+  "MAP": 0.0048,
+  "mean_emb_dist": 5.5496,
+  "mean_graph_dist": 6.2627
+ }
+}

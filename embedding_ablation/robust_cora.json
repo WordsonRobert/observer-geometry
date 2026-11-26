@@ -1,0 +1,170 @@
+{
+ "dataset": "cora",
+ "K": 36,
+ "c_main": 1.0,
+ "seed_floor": {
+  "n": 6,
+  "min": 0.9560560042360797,
+  "max": 0.9682756333244634,
+  "mean": 0.9640967162280255
+ },
+ "geometry_encoder_fixed": {
+  "n": 9,
+  "min": 0.8970937313571138,
+  "max": 0.9826379030330974,
+  "mean": 0.938412861936118
+ },
+ "lorentz_vs_poincare": {
+  "n": 3,
+  "min": 0.9743038145247135,
+  "max": 0.9826379030330974,
+  "mean": 0.9793293616488855
+ },
+ "hyperbolic_vs_euclidean": {
+  "n": 6,
+  "min": 0.8970937313571138,
+  "max": 0.9408509181808251,
+  "mean": 0.9179546120797341
+ },
+ "encoder_geometry_fixed": {
+  "n": 9,
+  "min": 0.6985961608509356,
+  "max": 0.9618946394807462,
+  "mean": 0.8274207337597184
+ },
+ "gcn_vs_sage_gat": {
+  "n": 18,
+  "min": 0.6746492786374684,
+  "max": 0.828700709986892,
+  "mean": 0.750048516578457
+ },
+ "random_null": {
+  "n": 9,
+  "min": -0.01882091498117489,
+  "max": 0.013128066340763401,
+  "mean": -0.004487074482669344
+ },
+ "matrix": {
+  "SAGE_lorentz": {
+   "SAGE_lorentz": 0.9999999999999999,
+   "SAGE_poincare": 0.9826379030330974,
+   "SAGE_euclidean": 0.9142553712410928,
+   "GCN_lorentz": 0.7634581394899207,
+   "GCN_poincare": 0.7832910716083324,
+   "GCN_euclidean": 0.6816884832701019,
+   "GAT_lorentz": 0.9514993052821863,
+   "GAT_poincare": 0.9613036335484979,
+   "GAT_euclidean": 0.8860999318989129,
+   "random": -0.008052514829339105
+  },
+  "SAGE_poincare": {
+   "SAGE_lorentz": 0.9826379030330974,
+   "SAGE_poincare": 1.0,
+   "SAGE_euclidean": 0.8970937313571138,
+   "GCN_lorentz": 0.7609495553272585,
+   "GCN_poincare": 0.7950411484054205,
+   "GCN_euclidean": 0.6746492786374685,
+   "GAT_lorentz": 0.9428716321822478,
+   "GAT_poincare": 0.9618946394807462,
+   "GAT_euclidean": 0.86993575780576,
+   "random": -0.013875818433189076
+  },
+  "SAGE_euclidean": {
+   "SAGE_lorentz": 0.9142553712410928,
+   "SAGE_poincare": 0.8970937313571138,
+   "SAGE_euclidean": 1.0,
+   "GCN_lorentz": 0.7375468877465526,
+   "GCN_poincare": 0.7403521210335974,
+   "GCN_euclidean": 0.7040461301937601,
+   "GAT_lorentz": 0.9173109700502191,
+   "GAT_poincare": 0.9087510139061661,
+   "GAT_euclidean": 0.9458624103160691,
+   "random": 0.0014958138641544608
+  },
+  "GCN_lorentz": {
+   "SAGE_lorentz": 0.7634581394899207,
+   "SAGE_poincare": 0.7609495553272585,
+   "SAGE_euclidean": 0.7375468877465527,
+   "GCN_lorentz": 1.0,
+   "GCN_poincare": 0.9743038145247135,
+   "GCN_euclidean": 0.9408509181808251,
+   "GAT_lorentz": 0.7976879598315346,
+   "GAT_poincare": 0.8096072569511604,
+   "GAT_euclidean": 0.7300753469883308,
+   "random": -0.005570873422029645
+  },
+  "GCN_poincare": {
+   "SAGE_lorentz": 0.7832910716083326,
+   "SAGE_poincare": 0.7950411484054206,
+   "SAGE_euclidean": 0.7403521210335975,
+   "GCN_lorentz": 0.9743038145247134,
+   "GCN_poincare": 1.0,
+   "GCN_euclidean": 0.9143775548001204,
+   "GAT_lorentz": 0.8085785330247661,
+   "GAT_poincare": 0.828700709986892,
+   "GAT_euclidean": 0.7289636964531288,
+   "random": -0.018820914981174892
+  },
+  "GCN_euclidean": {
+   "SAGE_lorentz": 0.6816884832701018,
+   "SAGE_poincare": 0.6746492786374684,
+   "SAGE_euclidean": 0.7040461301937601,
+   "GCN_lorentz": 0.9408509181808251,
+   "GCN_poincare": 0.9143775548001204,
+   "GCN_euclidean": 1.0,
+   "GAT_lorentz": 0.7274845435844951,
+   "GAT_poincare": 0.7301562750285683,
+   "GAT_euclidean": 0.6985961608509356,
+   "random": -0.003959763683339837
+  },
+  "GAT_lorentz": {
+   "SAGE_lorentz": 0.9514993052821863,
+   "SAGE_poincare": 0.9428716321822479,
+   "SAGE_euclidean": 0.9173109700502191,
+   "GCN_lorentz": 0.7976879598315346,
+   "GCN_poincare": 0.8085785330247661,
+   "GCN_euclidean": 0.7274845435844951,
+   "GAT_lorentz": 1.0,
+   "GAT_poincare": 0.9810463673888455,
+   "GAT_euclidean": 0.9296418265856652,
+   "random": 0.002605840753860352
+  },
+  "GAT_poincare": {
+   "SAGE_lorentz": 0.9613036335484979,
+   "SAGE_poincare": 0.9618946394807463,
+   "SAGE_euclidean": 0.908751013906166,
+   "GCN_lorentz": 0.8096072569511604,
+   "GCN_poincare": 0.8287007099868922,
+   "GCN_euclidean": 0.7301562750285684,
+   "GAT_lorentz": 0.9810463673888454,
+   "GAT_poincare": 0.9999999999999999,
+   "GAT_euclidean": 0.9115082703135873,
+   "random": -0.007333505953729756
+  },
+  "GAT_euclidean": {
+   "SAGE_lorentz": 0.886099931898913,
+   "SAGE_poincare": 0.86993575780576,
+   "SAGE_euclidean": 0.945862410316069,
+   "GCN_lorentz": 0.7300753469883308,
+   "GCN_poincare": 0.7289636964531289,
+   "GCN_euclidean": 0.6985961608509355,
+   "GAT_lorentz": 0.9296418265856652,
+   "GAT_poincare": 0.9115082703135874,
+   "GAT_euclidean": 1.0,
+   "random": 0.013128066340763401
+  },
+  "random": {
+   "SAGE_lorentz": -0.008052514829339105,
+   "SAGE_poincare": -0.013875818433189076,
+   "SAGE_euclidean": 0.0014958138641544608,
+   "GCN_lorentz": -0.005570873422029645,
+   "GCN_poincare": -0.01882091498117489,
+   "GCN_euclidean": -0.003959763683339837,
+   "GAT_lorentz": 0.0026058407538603516,
+   "GAT_poincare": -0.007333505953729756,
+   "GAT_euclidean": 0.013128066340763401,
+   "random": 1.0
+  }
+ },
+ "seconds": 22.46331286430359
+}

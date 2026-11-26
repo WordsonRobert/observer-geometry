@@ -1,0 +1,8 @@
+{
+ "dataset": "Cora",
+ "K_star": 36,
+ "N": 2708,
+ "spearman_exact_vs_mc": 0.9990375445775596,
+ "mean_abs_diff": 0.0013332076403731962,
+ "npz": "cora/exact/exact_eps0.02_d1_capNone.npz"
+}

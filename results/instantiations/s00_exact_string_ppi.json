@@ -1,0 +1,8 @@
+{
+ "dataset": "STRING-PPI",
+ "K_star": 45,
+ "N": 16201,
+ "spearman_exact_vs_mc": 0.9994737847985872,
+ "mean_abs_diff": 9.457149753437522e-05,
+ "npz": "string_ppi/exact/exact_eps0.02_d1_cap256.npz"
+}

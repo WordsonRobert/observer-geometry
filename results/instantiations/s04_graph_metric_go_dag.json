@@ -1,0 +1,40 @@
+{
+ "dataset": "GO DAG",
+ "N": 24129,
+ "n_sources": 24129,
+ "K_star": 50,
+ "frames_mean": 30.56960503957893,
+ "reached_mean": 21.83716689460815,
+ "centralities": {
+  "per_feature": {
+   "Degree": 0.2113338720207303,
+   "PageRank": 0.08132804462528374,
+   "Betweenness": 0.2869784375075984,
+   "Eigenvector": 0.6999134544445413,
+   "Closeness": 0.8343913314968785,
+   "Katz": 0.3640739603757355,
+   "Harmonic": 0.8685959984642012
+  },
+  "best": "Harmonic",
+  "best_rho": 0.8685959984642012
+ },
+ "rho_with_muG_total_mass": 0.9095269965060638,
+ "rho_with_embedding_phi_exact": 0.3891340091373702,
+ "rho_with_embedding_phi_mc": 0.38897289343069497,
+ "reconstruction_classical7": {
+  "random": {
+   "linear_r2": 0.7206,
+   "xgb_r2": 0.9752,
+   "xgb_r2_std": 0.0008,
+   "xgb_rank_recovery": 0.9843,
+   "n_splits": 5
+  },
+  "community": {
+   "linear_r2": -0.4758,
+   "xgb_r2": 0.9167,
+   "xgb_r2_std": 0.0115,
+   "xgb_rank_recovery": 0.9583,
+   "n_splits": 5
+  }
+ }
+}

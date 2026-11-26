@@ -1,0 +1,8 @@
+{
+ "dataset": "Citeseer",
+ "K_star": 34,
+ "N": 3327,
+ "spearman_exact_vs_mc": 0.9994587049928653,
+ "mean_abs_diff": 0.0015595822245429004,
+ "npz": "citeseer/exact/exact_eps0.02_d1_capNone.npz"
+}

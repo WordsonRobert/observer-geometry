@@ -1,0 +1,25 @@
+{
+ "dataset": "STRING-PPI",
+ "N": 16201,
+ "curvature_parameter_c": 2.0,
+ "main_hvgae_lorentz": {
+  "n_sources": 1000,
+  "n_pairs": 1962045,
+  "spearman_dist": 0.6155994812154005,
+  "D_avg": 0.1995,
+  "scale": 1.0168,
+  "MAP": 0.3226,
+  "mean_emb_dist": 3.6822,
+  "mean_graph_dist": 3.9523
+ },
+ "random_gaussian_R16": {
+  "n_sources": 1000,
+  "n_pairs": 1962045,
+  "spearman_dist": 0.013420909533497782,
+  "D_avg": 0.2428,
+  "scale": 0.6387,
+  "MAP": 0.0021,
+  "mean_emb_dist": 5.579,
+  "mean_graph_dist": 3.9523
+ }
+}

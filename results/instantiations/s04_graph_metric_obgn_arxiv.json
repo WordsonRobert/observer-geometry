@@ -1,0 +1,40 @@
+{
+ "dataset": "ogbn-arXiv",
+ "N": 169343,
+ "n_sources": 12000,
+ "K_star": 36,
+ "frames_mean": 21.0355,
+ "reached_mean": 17.613666666666667,
+ "centralities": {
+  "per_feature": {
+   "Degree": 0.3820781955426747,
+   "PageRank": -0.1218658015303443,
+   "Betweenness": 0.13290654224990786,
+   "Eigenvector": 0.9127486485982942,
+   "Closeness": 0.90605026390637,
+   "Katz": null,
+   "Harmonic": 0.90958977854231
+  },
+  "best": "Eigenvector",
+  "best_rho": 0.9127486485982942
+ },
+ "rho_with_muG_total_mass": 0.9111445234856322,
+ "rho_with_embedding_phi_exact": 0.7270165837448861,
+ "rho_with_embedding_phi_mc": 0.7266922903871248,
+ "reconstruction_classical7": {
+  "random": {
+   "linear_r2": 0.352,
+   "xgb_r2": 0.766,
+   "xgb_r2_std": 0.119,
+   "xgb_rank_recovery": 0.9838,
+   "n_splits": 5
+  },
+  "community": {
+   "linear_r2": 0.3315,
+   "xgb_r2": 0.7944,
+   "xgb_r2_std": 0.08,
+   "xgb_rank_recovery": 0.9759,
+   "n_splits": 5
+  }
+ }
+}

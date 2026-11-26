@@ -1,0 +1,40 @@
+{
+ "dataset": "Cora",
+ "N": 2708,
+ "K_star": 36,
+ "n_sources": 2708,
+ "embedding": {
+  "mean_observed_vertices": 15.0303,
+  "E_label": {
+   "mean": 0.7058,
+   "spearman_phi": -0.36943445048027723,
+   "partial_phi_given_nobs_logdeg": -0.4253268258398563,
+   "spearman_nobs": -0.2052631304150103,
+   "spearman_degree": 0.029999537420366738
+  },
+  "E_degree": {
+   "mean": 0.3322,
+   "spearman_phi": 0.2693180193425247,
+   "partial_phi_given_nobs_logdeg": 0.22427430568824147,
+   "spearman_nobs": -0.30205060285279767,
+   "spearman_degree": 0.1313250450849627
+  }
+ },
+ "graph_metric": {
+  "mean_observed_vertices": 16.1579,
+  "E_label": {
+   "mean": 0.6737,
+   "spearman_phi": -0.17703335496396777,
+   "partial_phi_given_nobs_logdeg": -0.21773197359363175,
+   "spearman_nobs": -0.3049076113420356,
+   "spearman_degree": -0.014516967346747999
+  },
+  "E_degree": {
+   "mean": 0.3435,
+   "spearman_phi": 0.1814170021922146,
+   "partial_phi_given_nobs_logdeg": 0.1400369459838814,
+   "spearman_nobs": -0.36347624672427126,
+   "spearman_degree": 0.09588701078675647
+  }
+ }
+}

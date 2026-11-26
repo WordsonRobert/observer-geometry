@@ -1,0 +1,40 @@
+{
+ "dataset": "STRING-PPI",
+ "N": 16201,
+ "n_sources": 16201,
+ "K_star": 45,
+ "frames_mean": 17.32967100796247,
+ "reached_mean": 15.976236034812667,
+ "centralities": {
+  "per_feature": {
+   "Degree": 0.2661409206316163,
+   "PageRank": 0.10097589805218046,
+   "Betweenness": 0.25442830466007876,
+   "Eigenvector": 0.48169256305633745,
+   "Closeness": 0.5225643919587086,
+   "Katz": null,
+   "Harmonic": 0.5225687894531816
+  },
+  "best": "Harmonic",
+  "best_rho": 0.5225687894531816
+ },
+ "rho_with_muG_total_mass": 0.5219759162701025,
+ "rho_with_embedding_phi_exact": 0.6777130628731954,
+ "rho_with_embedding_phi_mc": 0.6770980016964956,
+ "reconstruction_classical7": {
+  "random": {
+   "linear_r2": 0.9288,
+   "xgb_r2": 0.9964,
+   "xgb_r2_std": 0.002,
+   "xgb_rank_recovery": 0.9714,
+   "n_splits": 5
+  },
+  "community": {
+   "linear_r2": 0.788,
+   "xgb_r2": 0.9258,
+   "xgb_r2_std": 0.0676,
+   "xgb_rank_recovery": 0.9673,
+   "n_splits": 5
+  }
+ }
+}

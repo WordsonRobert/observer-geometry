@@ -16,3 +16,7 @@ __pycache__/
 # exact-descriptor artifacts (large; regenerate with analysis/exact_phi_all.py)
 */exact/
 .checkpoint_*.json
+
+# analysis/instantiations: per-node arrays and logs (regenerable)
+results/instantiations/arrays/
+analysis/instantiations/logs/

@@ -1,0 +1,40 @@
+{
+ "dataset": "Citeseer",
+ "N": 3327,
+ "K_star": 34,
+ "n_sources": 3327,
+ "embedding": {
+  "mean_observed_vertices": 11.5009,
+  "E_label": {
+   "mean": 0.6786,
+   "spearman_phi": -0.11757233999784393,
+   "partial_phi_given_nobs_logdeg": -0.17069285814886662,
+   "spearman_nobs": -0.41877849463476313,
+   "spearman_degree": -0.2208824440566383
+  },
+  "E_degree": {
+   "mean": 0.3941,
+   "spearman_phi": 0.4780661263620565,
+   "partial_phi_given_nobs_logdeg": 0.461574155603427,
+   "spearman_nobs": -0.33368943822732566,
+   "spearman_degree": -0.006424806788587929
+  }
+ },
+ "graph_metric": {
+  "mean_observed_vertices": 12.5112,
+  "E_label": {
+   "mean": 0.6684,
+   "spearman_phi": -0.4136936187901467,
+   "partial_phi_given_nobs_logdeg": -0.15841035541616413,
+   "spearman_nobs": -0.47566423232225685,
+   "spearman_degree": -0.23953299390753371
+  },
+  "E_degree": {
+   "mean": 0.4039,
+   "spearman_phi": 0.04183472170096941,
+   "partial_phi_given_nobs_logdeg": 0.3148972987098457,
+   "spearman_nobs": -0.32583086089841684,
+   "spearman_degree": -0.018643078785696293
+  }
+ }
+}

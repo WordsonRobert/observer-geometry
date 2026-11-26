@@ -1,0 +1,25 @@
+{
+ "dataset": "Citeseer",
+ "N": 3327,
+ "curvature_parameter_c": 4.0,
+ "main_hvgae_lorentz": {
+  "n_sources": 1000,
+  "n_pairs": 1325167,
+  "spearman_dist": 0.7262019136206609,
+  "D_avg": 0.1918,
+  "scale": 1.6298,
+  "MAP": 0.7528,
+  "mean_emb_dist": 5.2416,
+  "mean_graph_dist": 9.2938
+ },
+ "random_gaussian_R16": {
+  "n_sources": 1000,
+  "n_pairs": 1325167,
+  "spearman_dist": 0.00991764318051848,
+  "D_avg": 0.3716,
+  "scale": 1.3517,
+  "MAP": 0.0046,
+  "mean_emb_dist": 5.582,
+  "mean_graph_dist": 9.2938
+ }
+}

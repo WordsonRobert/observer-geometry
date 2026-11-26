@@ -1,0 +1,25 @@
+{
+ "dataset": "GO DAG",
+ "N": 24129,
+ "curvature_parameter_c": 1.0,
+ "main_hvgae_lorentz": {
+  "n_sources": 1000,
+  "n_pairs": 2000000,
+  "spearman_dist": 0.1818013268028211,
+  "D_avg": 0.2444,
+  "scale": 2.6156,
+  "MAP": 0.4235,
+  "mean_emb_dist": 3.0908,
+  "mean_graph_dist": 8.8251
+ },
+ "random_gaussian_R16": {
+  "n_sources": 1000,
+  "n_pairs": 2000000,
+  "spearman_dist": -0.0005742613478352491,
+  "D_avg": 0.2573,
+  "scale": 1.4417,
+  "MAP": 0.0005,
+  "mean_emb_dist": 5.568,
+  "mean_graph_dist": 8.8251
+ }
+}
