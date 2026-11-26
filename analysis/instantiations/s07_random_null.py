@@ -1,9 +1,9 @@
 """
 s07_random_null.py -- the distinctiveness analysis on the random-embedding descriptor.
-(Paper: Section 6.6, Table 30.)
+(Paper: Section 6.6, Table 24.)
 
 Phi is computed exactly (Proposition 2, K*, delta = 1, eps = 1/50) on an untrained
-N(0, 1) embedding in R^16 (seed 0; the random null of Table 2), and the Table 3 analysis
+N(0, 1) embedding in R^16 (seed 0; the random null of Table 3), and the Table 4 analysis
 (best single centrality; linear and XGBoost reconstruction from the seven centralities,
 random split and Louvain-community holdout) is run on it and, under the identical protocol and
 node set, on the exact descriptor of the trained embedding. The contrast answers the question

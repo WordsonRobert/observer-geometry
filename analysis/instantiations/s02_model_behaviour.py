@@ -1,6 +1,6 @@
 """
 s02_model_behaviour.py -- does Phi relate to how message-passing networks behave per node?
-(Paper: Section 6.7, Appendix A.15.)
+(Paper: Section 6.7, Appendix G.1.)
 
 ANALYSIS PLAN (fixed before running; report whatever comes out):
   Data      Cora and Citeseer, Planetoid public split, node order checked against the Phi rows.

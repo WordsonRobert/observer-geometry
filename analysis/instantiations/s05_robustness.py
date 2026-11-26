@@ -1,5 +1,5 @@
 """
-s05_robustness.py -- robustness of the node ranking (Paper: Table 2, Table 22, Appendix D):
+s05_robustness.py -- robustness of the node ranking (Paper: Table 3, Table 17, Appendix E.2):
   (i)   estimator noise alone: two Monte Carlo estimates with independent simulator seeds;
   (ii)  the Cora grid with the exact descriptor, and the main embedding (the one used in
         Sections 6.5-6.6) added to the grid on every dataset that has one.
@@ -7,7 +7,7 @@ s05_robustness.py -- robustness of the node ranking (Paper: Table 2, Table 22, A
 
 Part A  Cora robustness study with the EXACT descriptor (no simulator, so no common random
         numbers), by running the repo's own embedding_ablation/run_robustness_extension.py
-        on Cora -- the script that produced the Citeseer and GO DAG columns of Table 2.
+        on Cora -- the script that produced the Citeseer and GO DAG columns of Table 3.
         Writes <repo>/embedding_ablation/robust_cora.json (+ embeddings/robust_cora_phis.npz).
         GPU: 4 HVGAE seeds + 9 encoder x geometry cells, 300 epochs each (~2-5 min).
 Part B  The main embedding (the one used in Sections 6.5-6.6: curvature search, early

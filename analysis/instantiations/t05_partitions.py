@@ -1,7 +1,7 @@
 """
 t05_partitions.py -- how much do the community-holdout numbers depend on the Louvain partition?
 
-The community column of Table 3 moved by up to ~0.1 between machines because networkx versions
+The community column of Table 4 moved by up to ~0.1 between machines because networkx versions
 produce different Louvain partitions from the same seed. This step makes the column a property
 of the method rather than of one partition: Louvain with seeds 0-4 (resolution 1), five
 community holdouts each, XGBoost and linear models on the seven centralities, for the exact

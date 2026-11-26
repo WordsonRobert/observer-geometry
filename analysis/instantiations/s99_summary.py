@@ -50,7 +50,7 @@ def main():
                      f"{a['folds_positive']}/{a['n_folds']} | {f(b['delta_r2_mean'], 4)} |")
         L.append("")
 
-    L += ["## s03  Table 3 on the exact descriptor (Monte Carlo version in brackets)", "",
+    L += ["## s03  Table 4 on the exact descriptor (Monte Carlo version in brackets)", "",
           "| Dataset | best centrality | linear R2 | XGB R2 | rank rec. | community | +radius | radius rho |",
           "|---|---|---|---|---|---|---|---|"]
     for ds in DATASETS:

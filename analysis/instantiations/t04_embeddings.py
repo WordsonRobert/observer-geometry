@@ -1,10 +1,10 @@
 """
 t04_embeddings.py -- one table across embedding families, geometries and seeds.
-(Paper: Table 2B, Section 6.5, Appendix A.13.)
+(Paper: Table 3B, Section 6.5, Appendix E.1.)
 
 PLAN (fixed before running). For Cora, Citeseer and GO DAG, the embeddings are
   main            the HVGAE embedding of the paper (Lorentz, selected curvature)
-  sage_<geom>_s<k> GraphSAGE autoencoder, Table 2A protocol, geom in {lorentz, poincare,
+  sage_<geom>_s<k> GraphSAGE autoencoder, Table 3A protocol, geom in {lorentz, poincare,
                   euclidean}, seeds 0-2 (embeddings saved this time)
   shallow_<geom>_s<k>  Nickel & Kiela objective, no encoder, geom in {poincare, euclidean},
                   seeds 0-2 (seed 0 from s06)
@@ -12,7 +12,7 @@ PLAN (fixed before running). For Cora, Citeseer and GO DAG, the embeddings are
   random          untrained N(0, 1) in R^16
 and the encoder-free descriptor Phi_G (s04). For every embedding:
   distortion (rank correlation of distances, D_avg, MAP; 500 sampled sources), exact Phi at K*,
-  the Table 3 analysis (best single centrality, linear / XGBoost R^2, rank recovery, community
+  the Table 4 analysis (best single centrality, linear / XGBoost R^2, rank recovery, community
   holdout, + distance from the origin), Spearman with Phi_G and with the main Phi.
 Then:
   F1  seed floor within each family, and agreement between families (is the GNN-vs-shallow

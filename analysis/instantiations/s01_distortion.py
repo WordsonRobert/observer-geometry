@@ -1,13 +1,13 @@
 """
 s01_distortion.py -- how faithfully do the five real-graph embeddings encode graph distance?
-(Paper: Section 6.1, Table 28, Appendix A.13.)
+(Paper: Section 6.1, Table 22, Appendix E.1.)
 
 For each dataset, compares the main HVGAE embedding (Lorentz, selected curvature) with the
 graph's shortest-path metric on 1,000 sampled source nodes (up to 2,000 targets each):
   spearman_dist  rank agreement of embedding and graph distances,
   D_avg          average distortion (Sala et al. 2018) at the best global scale,
   MAP            graph-reconstruction mean average precision (Nickel & Kiela 2017).
-An untrained N(0,1) embedding in R^16 (the random null of Table 2A) is scored the same way
+An untrained N(0,1) embedding in R^16 (the random null of Table 3A) is scored the same way
 as a floor, so the numbers can be read on a scale.
 
 Output: results/instantiations/s01_distortion_<ds>.json      Runtime: minutes (ogbn-arXiv ~5-10 min).

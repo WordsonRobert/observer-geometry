@@ -1,20 +1,20 @@
 """
 s03_tables.py -- every real-graph number of Sections 6.5-6.6 computed on the EXACT
 descriptor, next to the Monte Carlo estimate (M = 3), with baselines from the same embedding
-(hyperbolic radius, the unnormalized mass). (Paper: Table 3, Tables 7-11.)
+(hyperbolic radius, the unnormalized mass). (Paper: Table 4, Tables 31-35.)
 
 Per dataset, for phi in {mc (published, M = 3), exact (Proposition 2)}:
-  * Spearman with the seven centralities and the best one        (Table 3, column 1)
+  * Spearman with the seven centralities and the best one        (Table 4, column 1)
   * Spearman with hyperbolic radius                                (Section 6.5)
   * reconstruction from the seven centralities: linear R^2, XGBoost R^2, rank recovery
-    (random split) and XGBoost R^2 under the Louvain-community holdout (Table 3)
-  * + radius as an eighth feature                                  (Table 3, last column)
+    (random split) and XGBoost R^2 under the Louvain-community holdout (Table 4)
+  * + radius as an eighth feature                                  (Table 4, last column)
 and, for the exact descriptor only, the same-embedding baselines:
   * radius alone, total kernel mass mu(s, V) alone, radius + mu(s, V)
   * Spearman with the unnormalized descriptor Phi_K = mu(s, V) * Phi~_K
-Cross-dataset transfer (Appendix A.3 protocol) is recomputed for both versions.
+Cross-dataset transfer (Appendix F.4 protocol) is recomputed for both versions.
 
-The MC rows reproduce the Monte Carlo version of Table 3 up to the Louvain partition (built here from
+The MC rows reproduce the Monte Carlo version of Table 4 up to the Louvain partition (built here from
 the transition-kernel graph; the paper's came from run_everything.get_graph), so they double
 as a check that this script matches the paper's protocol.
 
@@ -100,7 +100,7 @@ def main():
         z, c = load_main_embedding(ds)
         r = radius(z, c)
         comms = louvain(ds, rp, ci, N)
-        log(f"[{ds}] N={N} K*={K}: Table 3 rows (MC, exact)")
+        log(f"[{ds}] N={N} K*={K}: Table 4 rows (MC, exact)")
         res = {"dataset": DISPLAY[ds], "N": N, "K_star": K,
                "rho_exact_vs_mc": spearman(ex["phi"], mc),
                "mc": dict(table_row(X, mc, comms, r), radius_rho=spearman(mc, r)),

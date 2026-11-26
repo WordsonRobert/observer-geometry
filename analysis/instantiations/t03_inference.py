@@ -1,6 +1,6 @@
 """
 t03_inference.py -- does a small hidden fraction mean that global properties of the graph
-are inferable from the observed vertices? (Paper: Section 6.7, Appendix A.17.)
+are inferable from the observed vertices? (Paper: Section 6.7, Appendix G.3.)
 
 PLAN (fixed before running):
   Observer's local view = the vertices its K* walks observe, weighted by their exact

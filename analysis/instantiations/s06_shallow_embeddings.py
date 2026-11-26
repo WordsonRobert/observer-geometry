@@ -1,6 +1,6 @@
 """
 s06_shallow_embeddings.py -- embeddings from OUTSIDE the GNN-autoencoder pipeline.
-(Paper: Table 2B, Appendix A.13; Poincare and Euclidean versions of one objective.)
+(Paper: Table 3B, Appendix E.1; Poincare and Euclidean versions of one objective.)
 
 For Cora, Citeseer and GO DAG, trains shallow embeddings with the Poincare-embedding
 objective of Nickel & Kiela (2017): no encoder, no node features, one free vector per node,
@@ -11,7 +11,7 @@ the same objective, dimension 16 and seed:
 Then, for each embedding: distortion and MAP against the shortest-path metric (as s01),
 the exact descriptor at K* (delta = 1, eps = 1/50, the paper's caps), its Spearman
 agreement with the main-embedding Phi, the encoder-free Phi_G (s04), the HVGAE seeds and
-grid cells of Table 2 (where cached), and the Table 3 distinctiveness analysis.
+grid cells of Table 3 (where cached), and the Table 4 distinctiveness analysis.
 
 Outputs: results/instantiations/s06_shallow_<ds>.json, results/instantiations/arrays/shallow_<ds>_<geometry>.npz
 Runtime: ~1-3 min per embedding on GPU for Cora/Citeseer, ~5-10 min for GO DAG

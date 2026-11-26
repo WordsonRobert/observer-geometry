@@ -2,7 +2,7 @@
 t01_oversquashing.py -- the over-squashing reading of Section 7.1, measured on trained GCNs,
 and the encoder-independent quantities of the over-squashing literature (Topping et al.
 curvature; Di Giovanni et al. topology term and effective resistance).
-(Paper: Section 7.1, Table 5, Appendix A.16.)
+(Paper: Section 7.1, Table 7, Appendix G.2.)
 
 PLAN (fixed before running):
   Data      Cora, Citeseer; the 800 target nodes and the measured distant-sensitivity shares

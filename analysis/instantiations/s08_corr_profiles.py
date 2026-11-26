@@ -1,5 +1,5 @@
 """
-s08_corr_profiles.py -- Appendix A.1, Table 6: correlation of the exact descriptor with the seven
+s08_corr_profiles.py -- Appendix F.2, Table 30: correlation of the exact descriptor with the seven
 classical centralities on Cora under Spearman, Kendall and Pearson, with p-values.
 
 Uses the exact-descriptor cache written by s00 (Proposition 2, K*, delta = 1, eps = 1/50) and the

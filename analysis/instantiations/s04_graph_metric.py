@@ -5,7 +5,7 @@ Same observation process and region functional as Section 4, with the graph's ow
 shortest-path metric in place of the learned embedding: every edge has d_G = 1, so the walk
 is the uniform non-backtracking walk with the same eps = 1/50 threshold and step cap, and
 mu(s, H) = sum_{u in H} exp(-delta * d_G(s, u)). There is no encoder, so distortion is zero
-by construction. (Paper: Section 6.3, Table 1, Appendix A.14.)
+by construction. (Paper: Section 6.3, Table 2, Appendix F.1.)
 
 Reports, per dataset (all nodes; the 12,000-node radius-stratified sample on ogbn-arXiv):
   * Spearman of Phi_G with each classical centrality, with mu_G(s, V) (the exponential

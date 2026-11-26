@@ -42,7 +42,7 @@
 | far4 | 0.239 | 0.215 | 0.847 | 0.0002 +- 0.0067 | 8/15 | 0.0035 |
 | far8 | 0.256 | 0.234 | 0.856 | 0.0013 +- 0.0068 | 9/15 | 0.0015 |
 
-## s03  Table 3 on the exact descriptor (Monte Carlo version in brackets)
+## s03  Table 4 on the exact descriptor (Monte Carlo version in brackets)
 
 | Dataset | best centrality | linear R2 | XGB R2 | rank rec. | community | +radius | radius rho |
 |---|---|---|---|---|---|---|---|

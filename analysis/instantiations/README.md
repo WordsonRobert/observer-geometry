@@ -22,24 +22,24 @@ Both scripts are resumable (finished steps are skipped; `OG_FORCE=1` recomputes)
 
 Besides `results/instantiations/`, two steps write inside the repository: `s00` the git-ignored exact
 cache `<dataset>/exact/*.npz`, and `s05` `embedding_ablation/robust_cora.json` (the Cora
-column of Table 2A, produced by `run_robustness_extension.py`, as for Citeseer and GO DAG).
+column of Table 3A, produced by `run_robustness_extension.py`, as for Citeseer and GO DAG).
 
 ## Scripts and where their results appear in the paper
 
 | Script | Computes | Paper |
 |---|---|---|
-| `s00_exact.py` | exact descriptor (Proposition 2) and its agreement with the Monte Carlo estimate | Table 21 |
-| `s01_distortion.py` | distortion of the main embeddings w.r.t. shortest-path distance | Section 6.1, Table 28 |
-| `s02_model_behaviour.py` | GCN depth 2/4/8: per-node accuracy, depth gain, distant sensitivity | Section 6.7, Table 32 |
-| `s03_tables.py` | distinctiveness, same-embedding baselines, transfer (exact and Monte Carlo) | Table 3, Tables 7-11 |
-| `s04_graph_metric.py` | graph-metric descriptor Phi^G | Section 6.3, Table 1, Table 31 |
-| `s05_robustness.py` | Cora grid (exact), main embedding in the grid, estimator-only floor | Table 2A, Table 22 |
-| `s06_shallow_embeddings.py` | shallow Poincare and Euclidean embeddings (seed 0) | Table 2B, Table 29 |
-| `s07_random_null.py` | distinctiveness analysis on an untrained embedding | Section 6.6, Table 30 |
-| `s08_corr_profiles.py` | Spearman, Kendall and Pearson profiles on Cora | Table 6 |
-| `t01_oversquashing.py` | topology term T_m vs measured distant sensitivity; curvature, resistance | Table 5, Tables 34-35 |
-| `t02_rewiring.py` | per-node gain from FoSR-style and random rewiring | Section 6.7, Table 33 |
-| `t03_inference.py` | observed vs global class and degree distributions | Section 6.7, Table 36 |
-| `t04_embeddings.py` | embedding families, three seeds each; distortion; faithfulness analysis | Table 2B, Table 29 |
-| `t05_partitions.py` | community holdout over five Louvain partitions | Table 3, Tables 8-9 |
+| `s00_exact.py` | exact descriptor (Proposition 2) and its agreement with the Monte Carlo estimate | Table 16 |
+| `s01_distortion.py` | distortion of the main embeddings w.r.t. shortest-path distance | Section 6.1, Tables 1 and 22 |
+| `s02_model_behaviour.py` | GCN depth 2/4/8: per-node accuracy, depth gain, distant sensitivity | Section 6.7, Tables 5 and 40 |
+| `s03_tables.py` | distinctiveness, same-embedding baselines, transfer (exact and Monte Carlo) | Table 4, Tables 31-35 |
+| `s04_graph_metric.py` | graph-metric descriptor Phi^G | Section 6.3, Table 2, Table 29 |
+| `s05_robustness.py` | Cora grid (exact), main embedding in the grid, estimator-only floor | Table 3A, Table 17 |
+| `s06_shallow_embeddings.py` | shallow Poincare and Euclidean embeddings (seed 0) | Table 3B, Table 23 |
+| `s07_random_null.py` | distinctiveness analysis on an untrained embedding | Section 6.6, Table 24 |
+| `s08_corr_profiles.py` | Spearman, Kendall and Pearson profiles on Cora | Table 30 |
+| `t01_oversquashing.py` | topology term T_m vs measured distant sensitivity; curvature, resistance | Table 7, Tables 42-43 |
+| `t02_rewiring.py` | per-node gain from FoSR-style and random rewiring | Section 6.7, Tables 5 and 41 |
+| `t03_inference.py` | observed vs global class and degree distributions | Section 6.7, Table 44 |
+| `t04_embeddings.py` | embedding families, three seeds each; distortion; faithfulness analysis | Table 3B, Table 23 |
+| `t05_partitions.py` | community holdout over five Louvain partitions | Table 4, Tables 32-33 |
 | `s99_summary.py`, `t99_summary2.py` | collect headline numbers into `results/instantiations/SUMMARY*.md` | -- |

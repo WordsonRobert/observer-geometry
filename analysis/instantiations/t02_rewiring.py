@@ -1,6 +1,6 @@
 """
 t02_rewiring.py -- per-node gain from over-squashing rewiring.
-(Paper: Section 6.7, Table 33.)
+(Paper: Section 6.7, Table 41.)
 
 PLAN (fixed before running):
   Data      Cora, Citeseer, Planetoid public split; nodes outside the training set.
