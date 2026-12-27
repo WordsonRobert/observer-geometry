@@ -24,9 +24,14 @@ $p_u$ the single-trajectory visit probability, and is computed exactly by
 
 [![Paper](https://img.shields.io/badge/TMLR-OpenReview-8c1b13)](https://openreview.net/forum?id=Pc3pGbzsqU)
 [![Lean](https://github.com/WordsonRobert/observer-geometry/actions/workflows/lean.yml/badge.svg)](https://github.com/WordsonRobert/observer-geometry/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/github/1324908547.svg)](https://doi.org/10.5281/zenodo.25681742)
 
 Appendix I.5 of the paper maps every table, figure and theorem to the script, JSON artifact
 or Lean module that produces it.
+
+The paper cites release v1.0.0, archived at
+[doi:10.5281/zenodo.25681743](https://doi.org/10.5281/zenodo.25681743). The DOI badge above
+resolves to the latest release.
 
 ---
 

@@ -12,6 +12,8 @@ authors:
 repository-code: "https://github.com/WordsonRobert/observer-geometry"
 license: MIT
 version: "1.0.0"
+doi: "10.5281/zenodo.25681742"
+date-released: "2026-12-27"
 keywords:
   - graph learning
   - over-squashing
