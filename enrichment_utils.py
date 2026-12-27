@@ -39,11 +39,10 @@ def _make_session(max_retries=5):
 def _download(url, local_path, max_retries=5, chunk_size=1 << 20, timeout=180):
     """Streaming, resumable download with retries.
 
-    The old version did requests.get(url).content -- buffers the whole
-    response in memory with no retry/resume logic, so any dropped
-    connection (common on the ~1.2GB gene2go.gz from NCBI) loses all
-    progress and raises ChunkedEncodingError/IncompleteRead. This version
-    streams to a .part file and resumes with a Range header on failure.
+    Streams to a .part file and resumes with a Range header after a dropped
+    connection, which is common on the ~1.2 GB gene2go.gz from NCBI; reading the
+    whole response into memory would lose all progress on a ChunkedEncodingError
+    or IncompleteRead.
     """
     if os.path.exists(local_path):
         return local_path

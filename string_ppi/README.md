@@ -5,7 +5,7 @@ Dataset workspace: cached embedding, descriptor and per-stage results for this g
 ## Expected contents
 
 ```
-data/                            raw download cache (gitignored)
+data/                            raw data used in the paper (downloaded again if missing)
 hvgae_embedding/
     embedding.pt                 Lorentz coordinates [N, 17]
     model_state.pt               trained encoder

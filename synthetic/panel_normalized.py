@@ -1,7 +1,7 @@
 """
 panel_normalized.py
 ===================
-Empirical tightness of the normalized stability bounds (Corollary on normalized stability;
+Empirical tightness of the normalized stability bounds (Corollary 1;
 Lean: muN_stability_embedding, muN_stability_observer, muN_stability_hidden).
 
 Same benchmark, seeds and perturbations as panel_a.py and panel_d_shared_h.py, but the

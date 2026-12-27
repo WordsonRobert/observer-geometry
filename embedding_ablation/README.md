@@ -1,7 +1,9 @@
 # `embedding_ablation/`
 
-Does $\Phi$ measure graph geometry, or one embedding algorithm? Four factors,
-isolated one at a time, all on Cora.
+Does $\Phi$ measure graph geometry, or one embedding algorithm? Encoder, target geometry,
+curvature and optimization seed, isolated one at a time on Cora; the seed floor, the
+encoder × geometry grid and the random null are repeated on Citeseer and GO DAG with the
+exact descriptor (`run_robustness_extension.py`, Table 3A of the paper).
 
 | Study | Script | Question |
 |---|---|---|
@@ -10,6 +12,7 @@ isolated one at a time, all on Cora.
 | curvature | `run_curvature_ablation.py` | sensitivity to the selected $c$ |
 | optimization seed | `run_seed_robustness.py` | **the noise floor** |
 | variants | `run_ablation.py` + `compare_results.py` | shallow / HGCN-lite / Euclidean / random |
+| Citeseer, GO DAG | `run_robustness_extension.py` | seed floor, grid and null with exact $\Phi$ |
 
 ## Read everything against the seed floor
 
@@ -26,14 +29,13 @@ make grid      # 9 cells + random null, then the pairwise matrix
 make curvature
 ```
 
-## What changed in `run_grid_ablation.py`
+## Grid protocol
 
-The anchor (SAGE/Lorentz) is now trained **in-grid** under the same protocol as
-every other cell. Previously it was aliased to the main HVGAE embedding at
-$\rho = 1.0$ — but that embedding used curvature search, early stopping, and
-dropout, while the eight other cells used none of those. Every reported $\rho$
-therefore conflated encoder/geometry with training protocol, which biases
-exactly the sensitivity ordering the paper reports.
+All nine cells of `run_grid_ablation.py`, including the SAGE/Lorentz anchor, are trained
+under one protocol (c = 1, 300 epochs, no early stopping, no dropout). The anchor is not the
+main HVGAE embedding, which uses curvature search, early stopping and dropout, so
+differences between cells reflect encoder and geometry rather than training protocol. The
+main embedding is placed in the grid separately (`analysis/instantiations/s05_robustness.py`).
 
-A random-embedding null is also included. Without it there is no scale on which
-to read $\rho = 0.81$ as high or low.
+An untrained random embedding serves as the null, which gives the scale on which a
+correlation between two cells is read.

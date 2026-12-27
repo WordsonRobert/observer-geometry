@@ -91,8 +91,8 @@ def main():
     d = load("s05_robustness.json")
     if d:
         L += ["", "## s05  Robustness", ""]
-        if "cora_exact_table2" in d:
-            c = d["cora_exact_table2"]
+        if "cora_exact_grid" in d:
+            c = d["cora_exact_grid"]
             L.append("Cora, exact Phi: " + "; ".join(f"{k} {v['mean']:.3f} ({v['min']:.3f}-{v['max']:.3f})"
                                                   for k, v in c.items() if isinstance(v, dict) and "mean" in v))
         for ds, v in (d.get("main_embedding_in_matrix") or {}).items():

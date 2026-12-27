@@ -124,7 +124,7 @@ def main():
         js = REPO / "embedding_ablation" / "robust_cora.json"
         if js.exists():
             import json
-            res["cora_exact_table2"] = {k: v for k, v in json.load(open(js)).items() if k != "matrix"}
+            res["cora_exact_grid"] = {k: v for k, v in json.load(open(js)).items() if k != "matrix"}
     res["main_embedding_in_matrix"] = part_b()
     res["simulator_only_floor"] = part_c(names)
     write_json(res, res_path)

@@ -1,26 +1,17 @@
 """
 panel_d_shared_h.py
 ===================
-The observer-perturbation experiment, corrected.
+Observer-perturbation check of Theorem 1(e) (Section 5.1, Appendix C.1).
 
-WHY THIS EXISTS
-    Section 5.1 states the bound for a SHARED hidden region:
+The bound holds for a hidden region SHARED by the two observers:
 
-        |mu_H(v) - mu_H(v')|  <=  |H| * delta * d_X(f(v), f(v'))
+    |mu_H(v) - mu_H(v')|  <=  |H| * delta * d_X(f(v), f(v'))
 
-    The original panel_d.py gives every observer its OWN hidden region
-    H(v) = V \\ B_r(v), so the differenced quantities are mu_{H(v)}(v) and
-    mu_{H(v')}(v') -- both the observer and the hidden set move. The Lipschitz
-    bound does not apply to that difference, so the panel never tested the
-    theorem it was cited for.
-
-    Here a single hidden region is FIXED and only the observer moves, which is
-    exactly the theorem's setting, and the bound |H|*delta*d is overlaid.
-
-    Keep the original panel too: varying H with the observer is a legitimate
-    characterisation of descriptor smoothness under the natural
-    observer-relative horizon. It just is not a test of mu_stability_V. Report
-    them as two different things.
+Here a single hidden region is fixed and only the observer moves, which is the setting of
+the theorem, and the bound |H|*delta*d is overlaid. panel_d.py instead gives every observer
+its own hidden region H(v) = V \\ B_r(v), so both the observer and the hidden set change; the
+bound does not apply to that difference, and panel_d.py describes how smoothly the descriptor
+varies under the observer-relative horizon rather than testing mu_stability_V.
 
 Emits: synthetic/results/panelD_shared_H.json
 

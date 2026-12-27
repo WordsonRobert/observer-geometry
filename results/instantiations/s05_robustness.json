@@ -1,5 +1,5 @@
 {
- "cora_exact_table2": {
+ "cora_exact_grid": {
   "dataset": "cora",
   "K": 36,
   "c_main": 1.0,

@@ -110,7 +110,7 @@ def main():
             entry = {"distortion": dist, "mean_edge_length": r3(pair(src, ci).mean()),
                      "rho_vs_main_phi": spearman(phi, main_phi) if main_phi is not None else None,
                      "rho_vs_phiG": spearman(phi, phiG) if phiG is not None else None,
-                     "rho_vs_table2": {k: spearman(phi, v) for k, v in robust.items()},
+                     "rho_vs_grid_cells": {k: spearman(phi, v) for k, v in robust.items()},
                      "centralities": centrality_profile(X, phi),
                      "reconstruction_classical7": reconstruct(X, phi, comms)}
             res[geometry] = entry

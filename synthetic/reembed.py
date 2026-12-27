@@ -1,35 +1,21 @@
 """
 reembed.py
 ==========
-Warm-started hyperbolic re-embedding. This is the module that fixes the two
-worst problems in the original dose-response study.
+Warm-started hyperbolic re-embedding for the intervention benchmark (Appendix C.2).
 
-PROBLEM 1: THE OLD STUDY HAD NO HYPERBOLIC GEOMETRY IN IT.
-    observer_utils.base_layout used nx.spring_layout(dim=2) with Euclidean
-    distance. Figure 1 -- the sole empirical support for "captures structural
-    information distinct from classical graph descriptors" -- contained no
-    Poincare ball, no Lorentz model, no hyperbolic distance. Here the base
-    graph is embedded into the Poincare ball with the same stress objective
-    used by the stability benchmark.
+The base graph is embedded in the 10-dimensional Poincare ball with the stress objective of
+the stability benchmark. After each intervention the embedding is refined, so that a change
+in connectivity can move coordinates. With coordinates frozen, an edge-only intervention
+cannot change mu = sum_{u in H} exp(-delta d(v,u)) at all (the additivity identity
+mu_stability_I, proved in Lean); re-embedding makes the response of the metric to such an
+intervention an empirical quantity.
 
-PROBLEM 2: THE FROZEN EMBEDDING FORCED THE CONCLUSION.
-    With coordinates frozen, an edge-only intervention cannot move any point,
-    so mu = sum_{u in H} exp(-delta d(v,u)) is IDENTICALLY unchanged. The
-    finding "Phi tracks extent, not connectivity" was therefore a property of
-    the protocol, not of the descriptor -- it restates mu_stability_I, which
-    is an exact identity proved in Lean. Re-embedding after each intervention
-    lets connectivity changes propagate into the metric, so the question
-    becomes empirical.
+Warm start: an intervention perturbs the graph locally, so the new optimum is close to the
+old one. New nodes are placed at the mean of their placed neighbours, pulled slightly toward
+the origin, and the embedding is refined for ~50 epochs instead of ~300 from a random
+initialization, at roughly 1/6 the cost.
 
-WHY WARM-STARTING MAKES THIS AFFORDABLE
-    Re-embedding from random init costs ~300 epochs. But an intervention
-    perturbs the graph only locally, so the post-intervention optimum is close
-    to the pre-intervention one. Initialising from the base embedding (new
-    nodes placed at the Mobius-free mean of their placed neighbours, pulled
-    slightly toward the origin) and refining for ~50 epochs gets there at
-    roughly 1/6 the cost.
-
-    Set REEMBED_EPOCHS=0 to reproduce the old frozen behaviour for comparison.
+REEMBED_EPOCHS = 0 gives the frozen-coordinate control.
 """
 import sys
 from pathlib import Path
@@ -166,11 +152,10 @@ def phi_variants_hyperbolic(z, index, v, hidden_nodes,
     """
     Descriptor variants under genuine hyperbolic distance.
 
-    Reports THREE normalisations, because the project currently uses different
-    ones in different places and the paper needs to settle on one:
-        mu                -- raw remaining mass  (Section 4.4 as written)
-        Phi_normalized    -- mu / mu(V)          (what both simulators return)
-        mu_per_node       -- mu / |H|            (the old dose-response 'Phi')
+    Reports three normalisations:
+        mu                -- remaining mass mu(v, H)
+        Phi_normalized    -- mu / mu(v, V)       (reported in the paper; what both simulators return)
+        mu_per_node       -- mu / |H|
     """
     iv = index.get(v)
     if iv is None:

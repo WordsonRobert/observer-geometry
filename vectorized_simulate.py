@@ -3,13 +3,14 @@ Vectorized version of the exploration simulator in simulate.py.
 
 Design notes:
 
-1. Preserves the exact walk semantics of the original: from a source node, run K
+1. Preserves the exact walk semantics of the sequential simulator (simulate.py): from a
+   source node, run K
    independent non-backtracking weighted-random walks, each terminating when its
    cumulative path-probability PA drops below eps (or max_steps is hit). For each
    node v, "first_visiting_walk[v]" = the index (0..K-1) of the first walk (in
    some order) that reached v, or -1 if none did.
 
-2. KEY EQUIVALENCE ASSUMPTION: the original runs the K walks SEQUENTIALLY, one
+2. KEY EQUIVALENCE ASSUMPTION: simulate.py runs the K walks SEQUENTIALLY, one
    full trajectory at a time. This version runs all K walks SYNCHRONOUSLY (all
    walks take one step per timestep, in lockstep) and uses each walk's fixed
    batch-index as its "order label". Because the K walks are i.i.d. (same source,
@@ -17,7 +18,7 @@ Design notes:
    they are exchangeable -- the distribution of "which k walks have reached v" is
    identical whether the K walks are labeled by sequential completion order or by
    an arbitrary fixed parallel index. This is what licenses full vectorization.
-   If you need bit-exact reproduction of the ORIGINAL's specific random sequence
+   If you need bit-exact reproduction of simulate.py's specific random sequence
    (e.g. to exactly reproduce a cached phi_full_meanstd.pt to the last decimal),
    this will NOT do that -- it will produce a statistically equivalent but
    numerically different Phi. Re-validate against a small graph (e.g. the

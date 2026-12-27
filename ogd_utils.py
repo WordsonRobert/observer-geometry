@@ -1,6 +1,6 @@
 """
-Observer Geometry Descriptor (OGD) utilities, shared by cora_ogd_experiment.py and
-citeseer_ogd_experiment.py.
+Observer Geometry Descriptor (OGD) utilities for the descriptor battery of Appendix F.7
+(run_everything.py --stages ogd; Cora and Citeseer).
 
 o(v) = (Phi, H, Reff, Var, C, L, B), derived directly from:
   - the hidden weighted-distance distribution at a fixed observation radius r:

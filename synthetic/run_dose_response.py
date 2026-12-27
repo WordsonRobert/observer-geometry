@@ -1,6 +1,6 @@
 """run_dose_response.py
 ====================
-Hidden-geometry intervention benchmark (Figure 1, Appendix A.5). Five synthetic families,
+Hidden-geometry intervention benchmark (Figure 4, Appendix C.2). Five synthetic families,
 graphs embedded in the 10-dimensional Poincare ball by stress minimization; the observed
 region is the deterministic 2-hop ball B(v, 2), held fixed; four intervention axes (subtree
 growth, hidden branching, hidden edges, cycle density) at four doses.
@@ -10,7 +10,7 @@ Two protocols:
                          intervention, so connectivity changes can move coordinates;
   --frozen               coordinates fixed after intervention; edge-only interventions then
                          cannot change mu (an identity, reported as a control).
-Grid: 10 graphs/family x 8 observers/graph x 4 doses/axis x 10 realizations; every record
+Grid: 20 graphs/family x 8 observers/graph x 4 doses/axis x 10 realizations; every record
 carries a graph-instance id so aggregate.py can cluster intervals by instance.
 
 Emits: synthetic/results/raw_reembed/<family>/graph_<seed>.json (resumable)
@@ -41,7 +41,7 @@ from interventions_dose_response import INTERVENTION_AXES
 from reembed import embed_base, reembed_warm, phi_variants_hyperbolic
 
 # ----------------------------- CONFIG -----------------------------
-GRAPHS_PER_FAMILY = 10
+GRAPHS_PER_FAMILY = 20
 N_OBSERVERS_PER_GRAPH = 8
 N_REALIZATIONS = 10
 MAX_LEVELS_PER_AXIS = 4
@@ -50,7 +50,7 @@ SEED_BASE = 0
 N_WORKERS = 7
 BETWEENNESS_K = 50
 BASE_EPOCHS = 300
-REEMBED_EPOCHS = 50          # 0 == frozen embedding (old protocol)
+REEMBED_EPOCHS = 50          # 0 == frozen-coordinate control
 OUTPUT_DIR = HERE / "results" / "raw_reembed"
 # -------------------------------------------------------------------
 
@@ -227,7 +227,7 @@ def pilot():
     print(f"  est total:     {total_h:.1f} CPU-h -> "
           f"{total_h/N_WORKERS:.1f} h on {N_WORKERS} workers")
     if total_h / N_WORKERS > 8:
-        print("\n  TOO SLOW. Cut --graphs-per-family to 5 or N_REALIZATIONS to 5.")
+        print("\n  TOO SLOW for the full grid. --graphs-per-family 10 halves it (the paper uses 20).")
 
 
 def main():

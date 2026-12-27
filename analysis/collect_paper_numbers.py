@@ -10,7 +10,7 @@ paper's tables and text. Written so that when you build figures you read one
 file, and so that any number in the paper can be traced back to the artifact
 that produced it.
 
-Also reports what is MISSING, which doubles as a pre-submission checklist.
+Also reports any expected artifact that is MISSING.
 
 Usage:
     python analysis/collect_paper_numbers.py
@@ -36,10 +36,8 @@ def read(path):
 def read_any(*paths):
     """Try each candidate path in order; return the first that exists.
 
-    run_everything.py writes k_sweep output as k_sweep_full_<display_name>.json
-    (dataset-suffixed) rather than the flat k_sweep_full.json this collector
-    originally assumed. Both are checked so pre-existing runs (suffixed) and
-    fresh runs (either naming) both resolve without a manual rename.
+    The budget sweep may be stored as k_sweep_full_<dataset>.json or as
+    k_sweep_full.json; both names are checked.
     """
     for p in paths:
         r = read(p)
@@ -87,8 +85,11 @@ def main():
         "grid_pairwise":   need(read(ab / "grid_pairwise.json"), "ablation/grid_pairwise"),
         "seed_robustness": need(read(ab / "seed_robustness_results.json"),
                                 "ablation/seed_robustness"),
-        "curvature":       read(ab / "curvature_correlation.json"),
-        "variants":        read(ab / "embedding_variant_correlation.json"),
+        "curvature":       read_any(ab / "curvature_correlation.json",
+                                    ROOT / "curvature_correlation.json"),
+        "variants":        read_any(ab / "embedding_variant_correlation.json",
+                                    ROOT / "embedding_variant_correlation.json"),
+        "robustness_cora":     read(ab / "robust_cora.json"),
         "robustness_citeseer": read(ab / "robust_citeseer.json"),
         "robustness_go_dag":   read(ab / "robust_go_dag.json"),
     }
@@ -99,12 +100,17 @@ def main():
         "panelA": read(sy / "panelA_embedding_perturbation.json"),
         "panelB": read(sy / "panelB_hidden_region_perturbation.json"),
         "panelC": read(sy / "panelC_budget_perturbation.json"),
-        "panelD_original": read(sy / "panelD_observer_perturbation.json"),
+        "panelD_per_observer_H": read(sy / "panelD_observer_perturbation.json"),
         "panelD_shared_H": need(read(sy / "panelD_shared_H.json"),
                                 "synthetic/panelD_shared_H"),
         "dose_response_reembed": read(sy / "paper_summary.json"),
         "dose_response_frozen": read(sy / "summary_frozen.json"),
+        "panel_normalized": read(sy / "panel_normalized.json"),
     }
+
+    # ---------------- analysis/instantiations (exact-descriptor tables) ----------------
+    inst = RESULTS / "instantiations"
+    out["instantiations"] = {p.stem: read(p) for p in sorted(inst.glob("*.json"))}
     out["ablation"]["cross_dataset_transfer"] = read(RESULTS / "cross_dataset_transfer.json")
     out["ablation"]["transfer_heldout"] = read(RESULTS / "transfer_heldout.json")
 
@@ -114,7 +120,8 @@ def main():
                      "growth", "fig2_summary")}
 
     # ================= TABLES =================
-    # Table 1: structural distinctiveness
+    # Structural distinctiveness on the Monte Carlo descriptor. Table 4 of the paper uses the
+    # exact descriptor: out["instantiations"]["s03_tables_<dataset>"].
     t1 = []
     for name in DATASETS:
         rp = out["per_dataset"][name].get("reconstruction_plus")
@@ -148,7 +155,8 @@ def main():
     t1.sort(key=lambda r: -r["nonlinearity_gap"])
     out["tables"]["structural_distinctiveness"] = t1
 
-    # Section 7.1: robustness ordering, read against the noise floor
+    # Robustness ordering on Cora (Monte Carlo grid), read against the noise floor. Table 3A
+    # of the paper uses the exact descriptor: out["ablation"]["robustness_<dataset>"].
     gp = out["ablation"].get("grid_pairwise")
     if gp:
         nf = (gp.get("seed_noise_floor") or {}).get("mean")
@@ -175,17 +183,14 @@ def main():
             "rows": sorted(rows, key=lambda r: r.get("mean", 0)),
         }
 
-    # Section 7.2: radius correlations
+    # Radius correlations (Section 6.5)
     out["tables"]["radius_correlation"] = {
         DISPLAY[n]: (out["per_dataset"][n].get("radius") or {})
         for n in DATASETS
     }
 
-    # Section 7.2: K* actually used (read from the Phi tensor, not the sweep).
-    # The k_sweep JSONs report a stricter rho>=0.99 plateau, but the Phi tensors
-    # were computed at the rho>=0.98 plateau. The paper must report the K the
-    # descriptor actually uses, so we read K_star off the tensor and record the
-    # sweep's stricter plateau separately for transparency.
+    # K* used by the descriptor (Section 6.2), read from the Phi tensor. The k_sweep JSONs
+    # record a stricter rho>=0.99 plateau, kept separately.
     ks = {}
     ks_sweep_plateau = {}
     for n in DATASETS:
@@ -207,11 +212,11 @@ def main():
         "k_star is the budget the Phi tensor was computed at (rho>=0.98 vs K=100). "
         "k_sweep_strict_plateau is the sweep's rho>=0.99 plateau, reported for "
         "transparency; the gain from k_star to the strict plateau lies within the "
-        "seed noise floor (0.959+/-0.004).")
+        "Monte Carlo seed noise floor (0.959+/-0.004, seed_robustness_results.json).")
 
     write_json(out, RESULTS / "paper_numbers.json")
 
-    print("\n--- Table 1 (ordered by nonlinearity gap) ---")
+    print("\n--- Structural distinctiveness, Monte Carlo Phi (ordered by nonlinearity gap) ---")
     for r in t1:
         print(f"  {r['dataset']:<12} best={str(r['best_classical_metric']):<12} "
               f"rho={r['best_classical_spearman']:+.3f}  "

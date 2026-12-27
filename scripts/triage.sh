@@ -32,7 +32,7 @@ if os.path.exists(p):
 else:
     print(f"  [ ] {p} missing -- copy the artifacts in, or run:")
     print("        python cora/cora_train_embedding.py")
-    print("        python run_everything.py --datasets cora")
+    print("        python run_everything.py --only cora")
 files = sorted(glob.glob("embedding_ablation/embeddings/phi_*.pt"))
 if files:
     print("\n  existing ablation phi tensors:")

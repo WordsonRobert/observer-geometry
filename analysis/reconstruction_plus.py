@@ -1,7 +1,8 @@
 """
 reconstruction_plus.py
 ======================
-Reconstruction of Phi from the seven classical centralities (Table 3, Appendix A.2):
+Reconstruction of the Monte Carlo Phi from the seven classical centralities, the Monte
+Carlo counterpart of Table 4 (the exact-descriptor version is analysis/instantiations/s03_tables.py):
   1. rank recovery (held-out Spearman between true and predicted Phi) beside every R^2;
   2. hyperbolic radius as an eighth feature, and radius alone;
   3. a Louvain community holdout beside the random 80/20 node split, since centralities are

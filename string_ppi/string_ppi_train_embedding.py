@@ -4,9 +4,8 @@ Run as: python string_ppi/string_ppi_train_embedding.py
 Downloads the human STRING protein-protein interaction network (species 9606),
 filters by combined confidence score, builds a graph, and runs the curvature search.
 
-STRING has no natural node features (it's just protein IDs + interaction scores), so
-this uses log-degree + a random projection as a simple placeholder feature vector.
-Input features are log(1 + degree) and 63 i.i.d. N(0, 1) features (seed 0); they are not
+STRING has no natural node features (only protein IDs and interaction scores). Input
+features are log(1 + degree) and 63 i.i.d. N(0, 1) features (seed 0); they are not
 biologically meaningful. Edges: combined score >= 700.
 """
 
@@ -63,8 +62,7 @@ def to_pyg_data(G, feat_dim=64, seed=0):
     edge_index = torch.tensor(edges, dtype=torch.long).t()
     edge_index = torch.cat([edge_index, edge_index.flip(0)], dim=1)  # undirected
 
-    # Placeholder features: log-degree broadcast + random projection (fixed seed for
-    # reproducibility). Replace with real biological features if available.
+    # Synthetic features: log(1 + degree) and feat_dim - 1 i.i.d. N(0, 1) columns (fixed seed).
     torch.manual_seed(seed)
     degrees = torch.tensor([G.degree(n) for n in nodes], dtype=torch.float).unsqueeze(1)
     log_deg = torch.log1p(degrees)

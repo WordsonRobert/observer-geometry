@@ -1,7 +1,7 @@
 """
 Run as: python embedding_ablation/run_curvature_ablation.py  (after run_ablation.py)
 
-Experiment 2: retrain HVGAE at each of 6 fixed curvatures (no model selection --
+Curvature study (Table 27, Appendix E.2): retrain HVGAE at each of 6 fixed curvatures (no model selection --
 this is different from curvature_search.py, which picks ONE best curvature for the
 main paper results; here we KEEP all 6, to directly test how much Phi's ranking
 depends on the curvature choice).

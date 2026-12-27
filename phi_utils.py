@@ -1,7 +1,7 @@
 """
-Bridges the trained HVGAE embeddings to the HBPSimulator: builds real edge weights
-from Lorentz distances (replacing the graph-distance placeholder from earlier), and
-computes Phi(K) curves for a set of source nodes.
+Bridges the trained HVGAE embeddings to the walk simulator (simulate.py): builds edge
+weights exp(-delta d) from Lorentz distances and computes Phi(K) curves for a set of source
+nodes.
 """
 import torch
 import geoopt

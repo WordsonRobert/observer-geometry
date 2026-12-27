@@ -8,13 +8,12 @@ Produces Phi for:
   4. Euclidean GraphSAGE baseline (no hyperbolic mapping)
   5. Random embedding (no training)
   6. HVGAE embedding + EUCLIDEAN kernel (isolates whether hyperbolic DISTANCE matters,
-     holding the embedding itself fixed -- experiment 5)
-  7. HVGAE retrained at each of 6 fixed curvatures (experiment 2)
+     holding the embedding itself fixed)
+  7. HVGAE retrained at each of 6 fixed curvatures (run_curvature_ablation.py)
 
-IMPORTANT: set K_DEFAULT below to match the plateau K* you already found for Cora's
-main analysis (cora/analysis.py's printed "Detected plateau K*") -- this should be
-the SAME K used for the main paper's Cora results, so the ablation is comparing
-Phi computed consistently, not introducing a second free parameter.
+All variants use one budget, K_DEFAULT = 50, which lies on the plateau of the budget
+sweep: by K = 50 the ranking agrees with the ranking at K = 100 at Spearman >= 0.98 on every
+graph (Section 6.2; Cora's K* is 36).
 """
 
 import sys as _sys, pathlib as _pl
@@ -36,7 +35,7 @@ from embedding_variants import (train_poincare_direct, train_hgcn_lite,
                                  train_euclidean_sage, make_random_embedding, EuclideanDist)
 
 # ---- config ----
-K_DEFAULT = 50  # <-- SET THIS to Cora's actual plateau K* before treating results as final
+K_DEFAULT = 50  # on the budget plateau (Section 6.2); shared by run_curvature_ablation.py
 EPS_DEFAULT = 1 / 50
 DELTA_DEFAULT = 1.0
 N_REPEATS = 3
@@ -68,7 +67,7 @@ def main():
     manifold_hvgae = geoopt.Lorentz(k=torch.tensor(c_hvgae))
     compute_phi_for_embedding(data, z_hvgae, manifold_hvgae, N, "hvgae_main")
 
-    # ---------------- 6. Same HVGAE embedding, EUCLIDEAN kernel (experiment 5) ----------------
+    # ---------------- 6. Same HVGAE embedding, EUCLIDEAN kernel ----------------
     # holds the embedding fixed, swaps only the distance function -- isolates whether
     # hyperbolic distance itself (not just the embedding) is doing the work
     compute_phi_for_embedding(data, z_hvgae, EuclideanDist(), N, "hvgae_euclidean_kernel")

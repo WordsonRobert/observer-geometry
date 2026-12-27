@@ -64,4 +64,4 @@ class WalkSimulator:
         return phi_accum / n_repeats
 
 
-HBPSimulator = WalkSimulator  # name used by older scripts
+HBPSimulator = WalkSimulator  # alias used by phi_utils.py and embedding_ablation/

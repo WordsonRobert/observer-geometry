@@ -58,9 +58,10 @@ print("[1/4] files present")
 for rel in EXPECTED_SCRIPTS + [f"{m}.py" for m in ROOT_MODULES]:
     if not (REPO / rel).exists():
         FAIL.append(f"missing file: {rel}")
-n_lean = len(list((REPO / "lean" / "ObserverGeometry").rglob("*.lean")))
-if n_lean != 17:
-    WARN.append(f"expected 17 .lean files, found {n_lean}")
+n_lean = len([p for p in (REPO / "lean" / "ObserverGeometry").rglob("*.lean")
+              if ".lake" not in p.parts])
+if n_lean != 21:   # 19 modules, the root import file and AxiomAudit.lean
+    WARN.append(f"expected 21 .lean files, found {n_lean}")
 print(f"      {len(EXPECTED_SCRIPTS)} scripts, {len(ROOT_MODULES)} root modules, "
       f"{n_lean} lean files")
 

@@ -1,6 +1,6 @@
 """run_everything.py -- experimental pipeline for the five real-world graphs
 =========================================================================
-Regenerates the real-graph results of the paper (Section 6 and Appendix A) for Cora,
+Regenerates the real-graph results of the paper (Section 6, Appendices D, F and I) for Cora,
 Citeseer, GO DAG, STRING-PPI and ogbn-arXiv from the cached embeddings
 (<dataset>/hvgae_embedding/) and the raw data (<dataset>/data/). Embeddings and curvature
 selection are fixed inputs; this script does not retrain them. The embedding-robustness
@@ -541,7 +541,7 @@ def stage_hierarchy(name, cfg, folder):
                 G_dag.add_edge(go_id, parent.id)  # child -> parent
     G_dag.add_nodes_from(node_id_map)
 
-    # descendant counts via reversed (parent->child) graph, exactly as the original does
+    # descendant counts via the reversed (parent->child) graph
     print("  Computing descendant counts (this loop is the real cost, ~O(N) BFS calls)...")
     G_rev = G_dag.reverse()
     descendant_counts = np.zeros(N)
@@ -563,7 +563,7 @@ def stage_hierarchy(name, cfg, folder):
         return spearmanr(residualize(rx, rc), residualize(ry, rc))
     rho_partial, p_partial = partial_spearman(phi[valid], log_desc[valid], depths[valid])
 
-    # leaf = no children = in-degree 0 in child->parent graph (matches original exactly)
+    # leaf = no children = in-degree 0 in child->parent graph
     in_degrees = dict(G_dag.in_degree())
     is_leaf = np.array([in_degrees.get(go_id, 0) == 0 for go_id in node_id_map])
 
@@ -581,7 +581,7 @@ def stage_hierarchy(name, cfg, folder):
     leaf_top_degree = is_leaf[top_degree_idx].mean()
     leaf_top_pagerank = is_leaf[top_pagerank_idx].mean()
 
-    # parent-child delta on random EDGES (matches original -- not random nodes)
+    # parent-child delta on random EDGES (edges, not nodes)
     import random
     random.seed(0)
     edges_list = list(G_dag.edges())
@@ -832,15 +832,14 @@ def stage_k_sweep(name, cfg, folder, device=None):
 
 def stage_ogd(name, cfg, folder):
     """
-    Ported from cora_ogd_experiment.py / citeseer_ogd_experiment.py -- these were
-    Cora/Citeseer only; this stage is a no-op for
-    go_dag/obgn_arxiv/string_ppi. Runs the full 7-experiment OGD battery (single-
+    Descriptor battery (Appendix F.7), Cora and Citeseer only; a no-op for
+    go_dag/obgn_arxiv/string_ppi. Runs the 7-experiment OGD battery (single-
     descriptor ablation, full-descriptor comparison, classical-vs-observer,
     combined, permutation importance, dimensionality curve, descriptor correlation
     matrix) using ogd_utils.py.
     """
     if name not in ("cora", "citeseer"):
-        print(f"  [skip] OGD experiment only applies to cora/citeseer (per original scope)")
+        print(f"  [skip] OGD experiment only applies to cora/citeseer")
         return None
 
     from ogd_utils import (compute_observer_descriptor_all, compute_classical_descriptor_all,

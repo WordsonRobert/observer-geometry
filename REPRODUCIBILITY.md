@@ -79,7 +79,7 @@ Developed on an RTX 4050 Laptop GPU (6 GB) with 16 CPU cores.
 | $\Phi$ all nodes ×5 | 5–15 min | 5–15 min |
 | K-sweep ×5 | 20–60 min | — |
 | grid ablation | 40–70 min | — |
-| dose-response (reduced grid) | 1–6 h | resumable |
+| dose-response, each protocol | 2–12 h | resumable |
 | exact descriptor ×5 (incl. total kernel mass) | ~15 min CPU | — |
 | Lean build | 3–8 min | 6 s |
 

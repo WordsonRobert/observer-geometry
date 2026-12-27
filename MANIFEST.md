@@ -39,4 +39,6 @@ lean/ObserverGeometry/   Lean 4 + Mathlib, 19 modules
 scripts/                 selftest.py triage.sh
 ```
 
-Large regenerable artifacts (`*/exact/`, raw downloads) are git-ignored.
+The exact-descriptor artifacts (`*/exact/`), pipeline checkpoints, run logs and the Lean build
+output are git-ignored and regenerable. The raw datasets used in the paper are included under
+`<dataset>/data/`.

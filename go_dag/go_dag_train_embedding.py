@@ -7,7 +7,7 @@ Downloads go-basic.obo, extracts the Biological Process namespace, builds the DA
 (is_a relationships), treats it as undirected for embedding purposes (same convention
 as ogbn-arxiv), and runs the curvature search.
 
-Also saves node_depths.pt -- shortest-path depth from the BP root for every term, since
+Also saves node_depths.pt -- shortest-path depth from the BP root for every term, since it is
 used by the hierarchy validation. GO is a DAG (terms can have several parents); depth is
 the SHORTEST-PATH depth from the root, so multi-parent terms take their shallowest depth.
 Only primary term identifiers become vertices (goatools also keys terms by alternate ids).
@@ -71,7 +71,7 @@ def to_pyg_data(G, feat_dim=64, seed=0):
     edge_index = torch.tensor(edges, dtype=torch.long).t()
     edge_index_undirected = torch.cat([edge_index, edge_index.flip(0)], dim=1)
 
-    # Placeholder features (GO terms have no natural numeric features): random + degree
+    # Synthetic features (GO terms have no natural numeric features): log(1 + degree) + 63 N(0,1)
     torch.manual_seed(seed)
     degrees = torch.tensor([G.degree(n) for n in nodes], dtype=torch.float).unsqueeze(1)
     log_deg = torch.log1p(degrees)

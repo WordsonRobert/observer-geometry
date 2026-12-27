@@ -19,7 +19,7 @@
   "mean_edge_length": 2.6342,
   "rho_vs_main_phi": 0.4078472116757076,
   "rho_vs_phiG": 0.5872116098476886,
-  "rho_vs_table2": {
+  "rho_vs_grid_cells": {
    "seed_0": 0.4538727328794662,
    "seed_1": 0.42340446772986723,
    "seed_2": 0.4592792922878983,
@@ -79,7 +79,7 @@
   "mean_edge_length": 3.6934,
   "rho_vs_main_phi": 0.24814782596890073,
   "rho_vs_phiG": 0.6549260616943325,
-  "rho_vs_table2": {
+  "rho_vs_grid_cells": {
    "seed_0": 0.2873421175631198,
    "seed_1": 0.2574618658837326,
    "seed_2": 0.29137436492761304,

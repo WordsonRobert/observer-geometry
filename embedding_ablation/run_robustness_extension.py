@@ -1,4 +1,4 @@
-"""R4: embedding-robustness study (Table 2) on further datasets, with exact Phi.
+"""Embedding-robustness study (Table 3A, Appendix E.2) on Cora, Citeseer and GO DAG, with exact Phi.
 
 Same protocol as embedding_ablation/run_seed_robustness.py and run_grid_ablation.py:
   * seed floor: HVGAE (GraphSAGE + expmap, dropout 0.2) at the dataset's selected c,
