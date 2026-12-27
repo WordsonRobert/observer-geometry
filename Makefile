@@ -125,7 +125,7 @@ collect:
 	$(PY) analysis/collect_paper_numbers.py
 
 lean:
-	cd lean/ObserverGeometry && lake exe cache get && lake build
+	cd lean/ObserverGeometry && lake exe cache get && lake build && lake env lean AxiomAudit.lean
 
 clean-checkpoints:
 	rm -f .checkpoint_*.json

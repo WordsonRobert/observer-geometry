@@ -1,0 +1,19 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and axiom audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean/ObserverGeometry
+      - name: Axiom audit
+        working-directory: lean/ObserverGeometry
+        run: lake env lean AxiomAudit.lean

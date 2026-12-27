@@ -18,8 +18,15 @@ an exact coverage form, $\mathbb{E}[\Phi_K(s)] = \sum_u w_u (1-p_u)^K / \sum_u w
 $p_u$ the single-trajectory visit probability, and is computed exactly by
 `exact_phi.py`. Core properties are mechanized in Lean 4 (`lean/`).
 
-> **Anonymized artifact for peer review.** No author, institution, or contact
-> information is included.
+**Wordson Robert** (Indian Institute of Science Education and Research Kolkata) and
+**Jerin Mahibha C** (Meenakshi Sundararajan Engineering College, Tamil Nadu, India).
+*Transactions on Machine Learning Research*, 2026.
+
+[![Paper](https://img.shields.io/badge/TMLR-OpenReview-8c1b13)](https://openreview.net/forum?id=Pc3pGbzsqU)
+[![Lean](https://github.com/WordsonRobert/observer-geometry/actions/workflows/lean.yml/badge.svg)](https://github.com/WordsonRobert/observer-geometry/actions/workflows/lean.yml)
+
+Appendix I.5 of the paper maps every table, figure and theorem to the script, JSON artifact
+or Lean module that produces it.
 
 ---
 
@@ -75,7 +82,7 @@ scripts/                          self-test and triage
 | `bash analysis/instantiations/run_all.sh` | 1.5–3 h (GPU for three steps) | exact tables, distortion, graph metric, Cora grid (exact), shallow embeddings, null, GCN behaviour |
 | `bash analysis/instantiations/run_batch2.sh` | 45–90 min (GPU for two steps) | topology term, rewiring, inference test, embedding families, Louvain partitions |
 | `make collect` | seconds | `results/paper_numbers.json` |
-| `make lean` | 3–8 min | Lean build |
+| `make lean` | 3–8 min | Lean build and axiom audit |
 
 ---
 
@@ -133,6 +140,23 @@ scripts/                          self-test and triage
 - The GO DAG uses primary term identifiers only (24,129 terms).
 - Closeness and harmonic centrality use a 1,000-pivot landmark estimator, and betweenness is
   sampled at k = 1,000, on the three large graphs.
+
+---
+
+## Citation
+
+```bibtex
+@article{robert2026observer,
+  title   = {Observer Geometry: A Framework for the Context Beyond a Node's Observation Horizon},
+  author  = {Robert, Wordson and C, Jerin Mahibha},
+  journal = {Transactions on Machine Learning Research},
+  issn    = {2835-8856},
+  year    = {2026},
+  url     = {https://openreview.net/forum?id=Pc3pGbzsqU}
+}
+```
+
+GitHub's "Cite this repository" button uses `CITATION.cff`, which points to the paper.
 
 ---
 

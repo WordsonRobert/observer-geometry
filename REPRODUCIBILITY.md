@@ -5,31 +5,46 @@ lands in.
 
 ## Claim → command → artifact
 
-| Paper location | Command | Artifact |
+This table reproduces Table 47 (Appendix I.5) of the paper, with numbers as in the published version.
+
+| Paper location | Command or code path | Artifact |
 |---|---|---|
-| Thm. 1 empirical tightness (4 panels) | `make panels` | `synthetic/results/panel{A,B,C,D}_*.json` |
-| Thm. 1(e), shared hidden region | `python synthetic/panel_d_shared_h.py` | `synthetic/results/panelD_shared_H.json` |
-| Corollary 1 (normalized bounds), tightness | `python synthetic/panel_normalized.py` | `synthetic/results/panel_normalized.json` |
-| Figure 1, intervention benchmark | `make overnight` | `synthetic/results/paper_summary.json` |
-| Frozen-coordinate control | `make dose-response-frozen` | `synthetic/results/summary_frozen.json` |
-| Prop. 2 (exact descriptor), validation | `python analysis/exact_phi_all.py` | `results/exact_validation.json` |
-| Figure 2, rank and value convergence | `python run_everything.py --stages k_sweep`; `make fig2` | `<ds>/k_sweep_full_<ds>.json`, `figures/k_sweep_convergence.pdf` |
-| Budget laws, limit and bound | `make budget` | `results/budget_value.json` |
-| Hub cap has no effect | `make capcheck` | `results/cap_inertness.json` |
-| Table 2, Cora: encoder × geometry grid | `make grid` | `embedding_ablation/grid_pairwise.json` |
-| Table 2, Cora: seed floor | `make seeds` | `embedding_ablation/seed_robustness_results.json` |
-| Table 2, Cora: curvature | `make curvature` | `curvature_correlation.json` |
-| Table 2, Citeseer and GO DAG | `make robustness-ext` | `embedding_ablation/robust_{citeseer,go_dag}.json` |
-| Radius correlation | `python run_everything.py --stages radius` | `<ds>/radius_correlation.json` |
-| Table 3, reconstruction from centralities | `make recon` | `<ds>/reconstruction_plus.json` |
-| Closer measures (coverage, accessibility, kernel mass) | `make closer` | `<ds>/closer_baselines.json` |
-| Sensitivity to δ and ε | `make exact-sweeps sensitivity` | `results/sensitivity.json` |
-| Finite-graph crossover vs. tree threshold | `make growth` | `results/growth.json` |
-| Cross-dataset transfer and held-out comparator | `make transfer transfer-heldout` | `results/cross_dataset_transfer.json`, `results/transfer_heldout.json` |
-| Domain validation (GO, STRING) | `python run_everything.py --stages hierarchy biology` | `go_dag/hierarchy_validation.json`, `string_ppi/biology_validation.json` |
-| Monte Carlo seed variance | `make phivar` | `<ds>/phi_seed_variance.json` |
-| Everything, collected | `make collect` | `results/paper_numbers.json` |
-| Lean development | `make lean` | 19 modules, no `sorry`, no project axioms |
+| **Section 5: properties** | | |
+| Stability bounds, Thm. 1(b–d) | `synthetic/panel_a.py`, `panel_b.py`, `panel_c.py` | `synthetic/results/panel{A,B,C}_*.json` |
+| Observer bound, Thm. 1(e) | `synthetic/panel_d_shared_h.py` | `panelD_shared_H.json` |
+| Interventions, Fig. 4 | `run_dose_response.py` → `aggregate.py` | `paper_summary.json` |
+| Frozen control | same, `--frozen` | `summary_frozen.json` |
+| Trees, Thm. 2 | `lean/ObserverGeometry/ObserverGeometry/RegularTree` | `lake build` |
+| Normalized bounds, Cor. 1 | `synthetic/panel_normalized.py`; `Instantiation/NormalizedStability.lean` | `panel_normalized.json`; `lake build` |
+| Coverage form, Prop. 2 | `exact_phi.py`, `analysis/exact_phi_all.py`; `Instantiation/Coverage.lean` | `results/exact_validation.json` |
+| **Section 6: real-world graphs** | | |
+| Budget saturation, Fig. 2 | `run_everything.py --stages k_sweep`; `analysis/make_fig2.py` | `<dataset>/k_sweep_full_<dataset>.json`, `results/fig2_summary.json` |
+| Exact descriptor, Table 16 | `analysis/exact_phi_all.py`; `analysis/instantiations/s00_exact.py` | `results/exact_validation.json`, `results/instantiations/s00_exact_<dataset>.json` |
+| Budget laws, value gap | `analysis/budget_value.py` | `results/budget_value.json` |
+| Neighbour cap | `analysis/cap_inertness.py` | `results/cap_inertness.json` |
+| Sensitivity to δ, ε | `analysis/sensitivity.py` | `results/sensitivity.json` |
+| Growth and crossover | `analysis/growth.py` | `results/growth.json` |
+| Distortion, Tables 1 and 22 | `analysis/instantiations/s01_distortion.py` | `results/instantiations/s01_distortion_<dataset>.json` |
+| Graph metric, Table 2 | `analysis/instantiations/s04_graph_metric.py` | `results/instantiations/s04_graph_metric_<dataset>.json` |
+| Robustness grid and seeds, Table 3A | `run_robustness_extension.py` (all three graphs) | `embedding_ablation/robust_<dataset>.json` |
+| Main embedding in the grid; estimator floor | `analysis/instantiations/s05_robustness.py` | `results/instantiations/s05_robustness.json` |
+| Curvature robustness | `run_curvature_ablation.py` | `curvature_correlation.json` |
+| Embedding families, Table 3B | `analysis/instantiations/s06_shallow_embeddings.py`, `t04_embeddings.py` | `results/instantiations/s06_shallow_<dataset>.json`, `t04_embeddings_<dataset>.json` |
+| Radial organization | `analysis/instantiations/s03_tables.py`; `analysis/closer_baselines.py` | `results/instantiations/s03_tables_<dataset>.json` |
+| Table 4 | `analysis/instantiations/s03_tables.py`, `t05_partitions.py` | `results/instantiations/s03_tables_<dataset>.json`, `t05_partitions_<dataset>.json` |
+| Untrained null | `analysis/instantiations/s07_random_null.py` | `results/instantiations/s07_random_null_<dataset>.json` |
+| Cross-dataset transfer | `analysis/instantiations/s03_tables.py` | `results/instantiations/s03_transfer.json` |
+| Closer measures, Table 37 | `analysis/closer_baselines.py` | `<dataset>/closer_baselines.json` |
+| Domain validation | `--stages hierarchy`, `--stages biology` | `hierarchy_validation.json`, `biology_validation.json` |
+| Model behaviour, Table 5 | `analysis/instantiations/s02_model_behaviour.py`, `t02_rewiring.py`, `t03_inference.py` | `results/instantiations/s02_*.json`, `t02_*.json`, `t03_*.json` |
+| **Section 7: over-squashing** | | |
+| Topology term, Table 7 | `analysis/instantiations/t01_oversquashing.py` | `results/instantiations/t01_oversquashing_<dataset>.json` |
+| **Appendix F: additional results** | | |
+| Correlation profiles | `analysis/instantiations/s03_tables.py`, `s08_corr_profiles.py` | `results/instantiations/s03_tables_<dataset>.json`, `s08_corr_profiles_cora.json` |
+| Classification | `--stages classification` | `classification.json` |
+| Descriptor battery | `--stages ogd` | `ogd_experiment_results.json` |
+| All of the above | `analysis/collect_paper_numbers.py` | `results/paper_numbers.json` |
+| Lean axiom audit | `make lean` (`lake env lean AxiomAudit.lean`) | 19 modules, no `sorry`, axioms ⊆ `propext`, `Classical.choice`, `Quot.sound` |
 
 ## Fixed hyperparameters
 

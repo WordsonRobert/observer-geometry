@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or the Lean development, please cite the paper below."
+title: "Observer Geometry: code, experiments and Lean 4 formalization"
+type: software
+authors:
+  - given-names: Wordson
+    family-names: Robert
+    affiliation: "Indian Institute of Science Education and Research Kolkata"
+  - given-names: "Jerin Mahibha"
+    family-names: C
+    affiliation: "Meenakshi Sundararajan Engineering College, Tamil Nadu, India"
+repository-code: "https://github.com/WordsonRobert/observer-geometry"
+license: MIT
+version: "1.0.0"
+keywords:
+  - graph learning
+  - over-squashing
+  - random walks
+  - hyperbolic embeddings
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Observer Geometry: A Framework for the Context Beyond a Node's Observation Horizon"
+  authors:
+    - given-names: Wordson
+      family-names: Robert
+    - given-names: "Jerin Mahibha"
+      family-names: C
+  journal: "Transactions on Machine Learning Research"
+  issn: "2835-8856"
+  year: 2026
+  url: "https://openreview.net/forum?id=Pc3pGbzsqU"
